@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IDO SCENT — 공간 향 오브제</title>
+<style>
+  :root {
+    --ground: #F6F3EE;
+    --surface: #FFFFFF;
+    --stone: #EAE3D8;
+    --ink: #1C1917;
+    --quiet: #6B635B;
+    --line: rgba(28, 25, 23, 0.10);
+    --brass: #A68653;
+    --brass-soft: #F3ECE0;
+    --accent: #1C1917;
+    --on-accent: #F9F7F3;
+    --ok: #2D5A43;
+    --radius: 16px;
+    --radius-sm: 12px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--ground); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  a, button, input { font: inherit; color: inherit; }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(246, 243, 238, 0.90);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto;
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand {
+    display: flex; align-items: baseline; gap: 8px; min-width: 0;
+  }
+  .brand-mark {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 20px; font-weight: 600; letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+  .brand-badge {
+    font-size: 11px; color: var(--quiet); white-space: nowrap;
+    padding: 2px 7px; border-radius: 999px; background: var(--stone);
+  }
+  .cart-trigger {
+    min-height: 40px; padding: 0 13px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface);
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .cart-count {
+    min-width: 20px; height: 20px; padding: 0 6px;
+    border-radius: 999px; background: var(--ink); color: var(--on-accent);
+    font-size: 11px; font-weight: 700; display: inline-grid; place-items: center;
+  }
+
+  /* Nav */
+  .nav-strip {
+    max-width: 1120px; margin: 0 auto;
+    padding: 0 16px 10px;
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  }
+  .nav-strip::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex: 0 0 auto; min-height: 36px; padding: 0 14px;
+    border-radius: 999px; border: 1px solid transparent;
+    background: transparent; color: var(--quiet);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .nav-pill.active {
+    background: var(--ink); color: var(--on-accent);
+  }
+
+  /* Container */
+  .wrap {
+    max-width: 1120px; margin: 0 auto;
+    padding: 18px 16px calc(96px + env(safe-area-inset-bottom));
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 22px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr;
+    margin-bottom: 24px;
+  }
+  @media (min-width: 780px) {
+    .hero { grid-template-columns: 1.05fr 0.95fr; align-items: stretch; }
+  }
+  .hero-copy {
+    padding: 26px 22px;
+    display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  }
+  @media (min-width: 780px) { .hero-copy { padding: 40px 38px; } }
+  .hero-kicker {
+    font-size: 12px; font-weight: 600; color: var(--brass);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .hero-title {
+    margin: 0; font-size: clamp(24px, 4.2vw, 36px);
+    font-weight: 700; letter-spacing: -0.025em; line-height: 1.24;
+  }
+  .hero-desc {
+    margin: 0; font-size: 14.5px; color: var(--quiet); line-height: 1.6;
+  }
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;
+  }
+  .btn-primary {
+    min-height: 46px; padding: 0 20px; border-radius: 999px; border: 0;
+    background: var(--ink); color: var(--on-accent);
+    font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .btn-ghost {
+    min-height: 46px; padding: 0 18px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface);
+    font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .hero-visual {
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2px;
+    background: var(--stone); min-height: 260px;
+  }
+  .hero-visual img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .hero-side { display: grid; grid-template-rows: 1fr 1fr; gap: 2px; }
+
+  /* Sync notice */
+  .sync-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 12px 14px; border-radius: var(--radius-sm);
+    background: var(--brass-soft); border: 1px solid rgba(166,134,83,.22);
+    font-size: 13px; margin-bottom: 18px;
+  }
+  .sync-bar strong { color: var(--ink); }
+  .sync-bar span { color: var(--quiet); }
+
+  /* Section header */
+  .sec-head {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 8px; margin: 26px 0 14px;
+  }
+  .sec-head h2 {
+    margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em;
+  }
+  .sec-head p { margin: 2px 0 0; font-size: 13px; color: var(--quiet); }
+
+  /* Gallery Grid */
+  .gallery-grid {
+    display: grid; grid-template-columns: 1fr; gap: 14px;
+  }
+  @media (min-width: 640px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 960px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .g-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .g-img-wrap {
+    position: relative; aspect-ratio: 4 / 5; background: var(--stone); overflow: hidden;
+  }
+  .g-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rank-badge {
+    position: absolute; top: 10px; left: 10px;
+    padding: 4px 9px; border-radius: 999px;
+    background: rgba(28,25,23,.82); color: #fff;
+    font-size: 11px; font-weight: 700;
+  }
+  .like-btn {
+    position: absolute; right: 10px; bottom: 10px;
+    min-height: 36px; padding: 0 11px; border-radius: 999px;
+    border: 0; background: rgba(255,255,255,.92); color: var(--ink);
+    font-size: 12.5px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .like-btn.liked { background: var(--ink); color: #fff; }
+  .g-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .g-meta { font-size: 12px; color: var(--quiet); }
+  .g-title { margin: 0; font-size: 15px; font-weight: 700; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .recipe-tag {
+    font-size: 11.5px; padding: 3px 8px; border-radius: 999px;
+    background: var(--ground); color: var(--ink); border: 1px solid var(--line);
+  }
+  .g-foot { margin-top: auto; padding-top: 6px; }
+  .btn-mini {
+    width: 100%; min-height: 40px; border-radius: 10px;
+    border: 1px solid var(--ink); background: var(--surface); color: var(--ink);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-mini:active { background: var(--ink); color: var(--on-accent); }
+
+  /* Product Grid */
+  .prod-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 720px) { .prod-grid { grid-template-columns: repeat(3, 1fr); } }
+  .p-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .p-img { aspect-ratio: 1 / 1; background: var(--stone); overflow: hidden; }
+  .p-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .p-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .p-sub { font-size: 12px; color: var(--brass); font-weight: 600; }
+  .p-title { margin: 0; font-size: 16px; font-weight: 700; }
+  .p-price { font-size: 15px; font-weight: 700; }
+  .swatches { display: flex; gap: 7px; align-items: center; }
+  .swatch {
+    width: 24px; height: 24px; border-radius: 999px;
+    border: 2px solid transparent; cursor: pointer; padding: 0;
+  }
+  .swatch.active { border-color: var(--ink); box-shadow: inset 0 0 0 2px #fff; }
+  .p-color-name { font-size: 12px; color: var(--quiet); }
+
+  /* Capsule list */
+  .cap-banner {
+    background: var(--ink); color: var(--on-accent);
+    border-radius: var(--radius); padding: 16px 18px;
+    margin-bottom: 14px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .cap-banner strong { font-size: 15px; }
+  .cap-banner span { font-size: 13px; opacity: .82; }
+  .cap-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 640px) { .cap-grid { grid-template-columns: repeat(2, 1fr); } }
+  .cap-item {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .cap-dot {
+    width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+    border: 1px solid var(--line);
+  }
+  .cap-info { flex: 1; min-width: 0; }
+  .cap-name { font-size: 14.5px; font-weight: 700; }
+  .cap-note { font-size: 12px; color: var(--quiet); }
+  .cap-price { font-size: 13px; font-weight: 700; margin-top: 2px; }
+  .btn-add {
+    min-height: 38px; padding: 0 13px; border-radius: 999px;
+    border: 1px solid var(--ink); background: var(--surface);
+    font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+
+  /* Contest rules */
+  .contest-box {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+  }
+  .rule-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px; margin-top: 12px;
+  }
+  .rule-cell {
+    background: var(--ground); border-radius: 12px; padding: 12px;
+  }
+  .rule-k { font-size: 12px; color: var(--quiet); }
+  .rule-v { font-size: 14.5px; font-weight: 700; margin-top: 2px; }
+
+  /* Waitlist */
+  .waitlist {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 20px; padding: 22px; margin-top: 28px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .wl-form { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wl-input {
+    flex: 1; min-width: 200px; min-height: 44px; padding: 0 14px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--ground);
+    font-size: 14px;
+  }
+  .wl-msg { font-size: 13px; color: var(--ok); font-weight: 600; }
+
+  /* Drawer / Modal */
+  .backdrop {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(28,25,23,.42); display: none;
+    justify-content: flex-end;
+  }
+  .backdrop.open { display: flex; }
+  .drawer {
+    width: 100%; max-width: 400px; height: 100%;
+    background: var(--surface); padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 14px; overflow-y: auto;
+  }
+  .drawer-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  }
+  .drawer-close {
+    width: 36px; height: 36px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--ground); cursor: pointer;
+    font-size: 16px; font-weight: 700;
+  }
+  .cart-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 0; border-bottom: 1px solid var(--line);
+  }
+  .qty-box { display: inline-flex; align-items: center; gap: 6px; }
+  .qty-btn {
+    width: 28px; height: 28px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--ground); cursor: pointer; font-weight: 700;
+  }
+  .totals {
+    margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 6px; font-size: 13.5px;
+  }
+  .tot-line { display: flex; justify-content: space-between; }
+  .tot-final { font-size: 16px; font-weight: 700; padding-top: 6px; border-top: 1px solid var(--line); }
+  .progress-wrap {
+    height: 8px; border-radius: 999px; background: var(--stone); overflow: hidden; margin-top: 4px;
+  }
+  .progress-bar { height: 100%; background: var(--brass); transition: width .2s; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); z-index: 80;
+    background: var(--ink); color: #fff; padding: 10px 16px;
+    border-radius: 999px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .toast.show { opacity: 1; }
+  .hidden { display: none !important; }
+  .footer-note {
+    margin-top: 22px; font-size: 12px; color: var(--quiet); text-align: center;
+  }
+  .send-note {
+    display: block; text-align: center; text-decoration: none;
+    margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--brass);
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">IDO SCENT</div>
+      <div class="brand-badge">COMING SOON</div>
+    </div>
+    <button class="cart-trigger" id="openCart" type="button">
+      장바구니 <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+  <nav class="nav-strip" aria-label="메뉴">
+    <button class="nav-pill active" data-tab="gallery" type="button">갤러리 · 향 탐방</button>
+    <button class="nav-pill" data-tab="objects" type="button">오브제 3종</button>
+    <button class="nav-pill" data-tab="capsules" type="button">캡슐 샵</button>
+    <button class="nav-pill" data-tab="contest" type="button">주간 콘테스트</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="hero-kicker">2027 Pre-launch Exhibition · 향기의 오늘의집</div>
+      <h1 class="hero-title">공간을 조각하는<br>향 오브제 갤러리</h1>
+      <p class="hero-desc">
+        이도센트 유저들이 직접 꾸민 진짜 공간 무드와 4캡슐 향 비율을
+        웹에서도 한눈에 감상하고 바로 담아 보세요.
+        내 기기 제어·스케줄·아카이브는 앱에서만 비공개로 안전하게 지킵니다.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" type="button" data-go="objects">오브제 3종 보기</button>
+        <button class="btn-ghost" type="button" data-go="capsules">캡슐 6,900원 담기</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="final-home-slim-jar.jpg" alt="항아리1 홈 시그니처">
+      <div class="hero-side">
+        <img src="final-moon-jar.jpg" alt="달항아리 에디션">
+        <img src="final-car-column.jpg" alt="테이퍼드 컬럼 차량용">
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: GALLERY -->
+  <section id="tab-gallery">
+    <div class="sync-bar">
+      <div><strong>IDO SCENT 공간 향 갤러리</strong> <span>· 앱 공개 피드와 연결될 공식 티저 프리뷰</span></div>
+    </div>
+    <div class="sec-head">
+      <div>
+        <h2>향 탐방 · 실제 공간 갤러리</h2>
+        <p>사진 속 마음에 드는 무드의 4캡슐 조합을 원터치로 장바구니에 담을 수 있어요.</p>
+      </div>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- TAB: OBJECTS -->
+  <section id="tab-objects" class="hidden">
+    <div class="sec-head">
+      <div>
+        <h2>시그니처 오브제 3종</h2>
+        <p>3종 모두 아래 동그란 소재 버튼을 누르면 동일한 모양의 마감 컬러로 바로 바뀝니다.</p>
+      </div>
+    </div>
+    <div class="prod-grid" id="prodGrid"></div>
+
+    <div class="sec-head" style="margin-top:32px;">
+      <div>
+        <h2>소재 클로즈업 · 손끝에 닿는 4가지 질감</h2>
+        <p>매끈한 플라스틱이 아닌, 살짝 러프하고 자연스러운 석재·원목 본연의 결을 담습니다.</p>
+      </div>
+    </div>
+    <div class="gallery-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:26px;">
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="tex-beige-trav.jpg" alt="베이지 트래버틴 질감 클로즈업" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:9px 10px;text-align:center;">
+          <div style="font-size:12.5px;font-weight:700;">베이지 트래버틴</div>
+          <div style="font-size:11px;color:var(--quiet);margin-top:2px;">천연 가로층 · 잔기공</div>
+        </figcaption>
+      </figure>
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="tex-deep-grey-trav.jpg" alt="딥 그레이 트래버틴 질감 클로즈업" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:9px 10px;text-align:center;">
+          <div style="font-size:12.5px;font-weight:700;">딥 그레이 트래버틴</div>
+          <div style="font-size:11px;color:var(--quiet);margin-top:2px;">차콜 층리 · 러프 매트</div>
+        </figcaption>
+      </figure>
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="tex-walnut.jpg" alt="월넛 우드 질감 클로즈업" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:9px 10px;text-align:center;">
+          <div style="font-size:12.5px;font-weight:700;">월넛 우드</div>
+          <div style="font-size:11px;color:var(--quiet);margin-top:2px;">깊은 초콜릿 · 오픈포어 결</div>
+        </figcaption>
+      </figure>
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="tex-light-oak.jpg" alt="내추럴 오크 질감 클로즈업" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:9px 10px;text-align:center;">
+          <div style="font-size:12.5px;font-weight:700;">내추럴 오크</div>
+          <div style="font-size:11px;color:var(--quiet);margin-top:2px;">밝은 화이트오크 · 생목 결</div>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="sec-head" style="margin-top:32px;">
+      <div>
+        <h2>공식 4소재 풀 라인업 (3종 × 4소재 = 12컷)</h2>
+        <p>베이지 트래버틴 · 딥 그레이 트래버틴 · 월넛 우드 · 내추럴 오크 — 세 가지 모양 모두 한눈에 비교해 보세요.</p>
+      </div>
+    </div>
+
+    <div style="font-size:13px;font-weight:700;color:var(--brass);margin:6px 0 8px;">① 항아리1 (홈 시그니처) · 4소재</div>
+    <div class="gallery-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px;">
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="final-home-slim-jar.jpg" alt="항아리1 베이지 대리석" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:8px 10px;font-size:12.5px;font-weight:600;text-align:center;">베이지 대리석</figcaption>
+      </figure>
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="home-basalt.jpg" alt="항아리1 딥 그레이 트래버틴" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:8px 10px;font-size:12.5px;font-weight:600;text-align:center;">딥 그레이 트래버틴</figcaption>
+      </figure>
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="home-walnut.jpg" alt="항아리1 월넛 우드" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:8px 10px;font-size:12.5px;font-weight:600;text-align:center;">월넛 우드</figcaption>
+      </figure>
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="home-oak.jpg" alt="항아리1 내추럴 오크" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:8px 10px;font-size:12.5px;font-weight:600;text-align:center;">내추럴 오크</figcaption>
+      </figure>
+    </div>
+
+    <div style="font-size:13px;font-weight:700;color:var(--brass);margin:6px 0 8px;">② 달항아리 에디션 · 4소재</div>
+    <div class="gallery-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px;">
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="final-moon-jar.jpg" alt="달항아리 베이지 대리석" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:8px 10px;font-size:12.5px;font-weight:600;text-align:center;">베이지 대리석</figcaption>
+      </figure>
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="moon-basalt.jpg" alt="달항아리 딥 그레이 트래버틴" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:8px 10px;font-size:12.5px;font-weight:600;text-align:center;">딥 그레이 트래버틴</figcaption>
+      </figure>
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="moon-walnut.jpg" alt="달항아리 월넛 우드" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:8px 10px;font-size:12.5px;font-weight:600;text-align:center;">월넛 우드</figcaption>
+      </figure>
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="moon-oak.jpg" alt="달항아리 내추럴 오크" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:8px 10px;font-size:12.5px;font-weight:600;text-align:center;">내추럴 오크</figcaption>
+      </figure>
+    </div>
+
+    <div style="font-size:13px;font-weight:700;color:var(--brass);margin:6px 0 8px;">③ 테이퍼드 컬럼 (차량 컵홀더용) · 4소재</div>
+    <div class="gallery-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="final-car-column.jpg" alt="차량용 베이지 대리석" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:8px 10px;font-size:12.5px;font-weight:600;text-align:center;">베이지 대리석</figcaption>
+      </figure>
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="car-basalt.jpg" alt="차량용 딥 그레이 트래버틴" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:8px 10px;font-size:12.5px;font-weight:600;text-align:center;">딥 그레이 트래버틴</figcaption>
+      </figure>
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="car-walnut.jpg" alt="차량용 월넛 우드" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:8px 10px;font-size:12.5px;font-weight:600;text-align:center;">월넛 우드</figcaption>
+      </figure>
+      <figure style="margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;">
+        <img src="car-oak.jpg" alt="차량용 내추럴 오크" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;">
+        <figcaption style="padding:8px 10px;font-size:12.5px;font-weight:600;text-align:center;">내추럴 오크</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- TAB: CAPSULES -->
+  <section id="tab-capsules" class="hidden">
+    <div class="cap-banner">
+      <div>
+        <strong>낱개 6,900원 · 3개 이상 무료배송 · 4개 이상 전량 10% 할인</strong><br>
+        <span>4개부터 개당 6,200원 자동 적용 (오픈 전 가격 미리보기 · 실제 결제 없음)</span>
+      </div>
+      <button class="btn-ghost" type="button" id="openCart2">장바구니 확인</button>
+    </div>
+    <div class="cap-grid" id="capGrid"></div>
+  </section>
+
+  <!-- TAB: CONTEST -->
+  <section id="tab-contest" class="hidden">
+    <div class="contest-box">
+      <div style="font-size:12px;font-weight:700;color:var(--brass);">이번 주 베스트 공간 무드 콘테스트</div>
+      <h2 style="margin:4px 0 6px;font-size:20px;">내가 찍은 공간 한 장이 전시가 됩니다</h2>
+      <p style="margin:0;font-size:13.5px;color:var(--quiet);">
+        앱에서 올린 공개 사진이 자사몰 갤러리에도 함께 노출되고, 웹·앱 모두가 좋아요로 투표해요.
+      </p>
+      <div class="rule-grid">
+        <div class="rule-cell"><div class="rule-k">주간 1위</div><div class="rule-v">3,000 P</div></div>
+        <div class="rule-cell"><div class="rule-k">TOP 5 선정</div><div class="rule-v">1,000 P</div></div>
+        <div class="rule-cell"><div class="rule-k">업로드 리워드</div><div class="rule-v">주 1회 300 P</div></div>
+        <div class="rule-cell"><div class="rule-k">포인트 보호 규칙</div><div class="rule-v">결제액 최대 30%</div></div>
+      </div>
+    </div>
+    <div class="gallery-grid" id="contestGrid"></div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section class="waitlist">
+    <div style="font-size:12px;font-weight:700;color:var(--brass);">PRE-LAUNCH</div>
+    <h2 style="margin:0;font-size:19px;">오픈 알림 신청 (시연용 저장)</h2>
+    <p style="margin:0;font-size:13.5px;color:var(--quiet);">
+      정식 오픈·와디즈 펀딩 소식을 가장 먼저 받아 보세요. 오픈 전 프리뷰 기간에는 입력하신 정보가 현재 기기에서만 미리 확인됩니다.
+    </p>
+    <form class="wl-form" id="wlForm">
+      <input class="wl-input" id="wlInput" type="email" placeholder="이메일 또는 휴대폰 번호" required>
+      <button class="btn-primary" type="submit">알림 신청</button>
+    </form>
+    <div class="wl-msg hidden" id="wlMsg"></div>
+    <a class="send-note" href="https://www.instagram.com/idoscent/" target="_blank" rel="noopener">Instagram @idoscent 구경하기 →</a>
+  </section>
+
+  <div class="footer-note">
+    © IDO SCENT · 자사몰 구축 1단계 시연용 갤러리 프로토타입 (결제·개인정보 서버 전송 없음)
+  </div>
+</main>
+
+<!-- CART DRAWER -->
+<div class="backdrop" id="cartBackdrop">
+  <aside class="drawer" aria-label="장바구니">
+    <div class="drawer-head">
+      <h3 style="margin:0;font-size:17px;">장바구니</h3>
+      <button class="drawer-close" id="closeCart" type="button" aria-label="닫기">×</button>
+    </div>
+    <div id="shipNotice" style="font-size:12.5px;color:var(--quiet);"></div>
+    <div class="progress-wrap"><div class="progress-bar" id="shipBar" style="width:0%"></div></div>
+    <div id="cartItems" style="margin-top:6px;"></div>
+    <div class="totals" id="cartTotals"></div>
+  </aside>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const GALLERY = [
+  {
+    id: 'g1', rank: '주간 1위', author: '@seoul_room', room: '한남동 거실 · 오전 햇살',
+    title: '돌 질감과 우디 머스크의 고요한 아침',
+    img: 'final-home-slim-jar.jpg', baseLikes: 128,
+    tags: ['우디 50', '시트러스 30', '머스크 20'],
+    bundle: ['c-wood', 'c-citrus', 'c-musk', 'c-tea']
+  },
+  {
+    id: 'g2', rank: 'TOP 2', author: '@white_ceramic', room: '성수동 서재 · 저녁 독서',
+    title: '달항아리 옆에 둔 차분한 화이트티',
+    img: 'final-moon-jar.jpg', baseLikes: 94,
+    tags: ['화이트티 45', '베티버 35', '시더 20'],
+    bundle: ['c-tea', 'c-vetiver', 'c-wood', 'c-linen']
+  },
+  {
+    id: 'g3', rank: 'TOP 3', author: '@drive_mood', room: '퇴근길 드라이브 · 차량 컵홀더',
+    title: '차 문을 열자마자 깔끔한 호텔 로비향',
+    img: 'final-car-column.jpg', baseLikes: 76,
+    tags: ['린넨 40', '베르가못 40', '머스크 20'],
+    bundle: ['c-linen', 'c-citrus', 'c-musk']
+  }
+];
+
+const COLORS = [
+  { name: '베이지 트래버틴', hex: '#D8CFC1' },
+  { name: '딥 그레이 트래버틴', hex: '#4F504F' },
+  { name: '월넛 우드', hex: '#5A3E2B' },
+  { name: '내추럴 오크', hex: '#DAC09A' }
+];
+
+const OBJECTS = [
+  {
+    id: 'o-home', sub: 'HOME SIGNATURE', title: '항아리1 (슬림 홈)',
+    img: 'final-home-slim-jar.jpg',
+    imgs: ['final-home-slim-jar.jpg', 'home-basalt.jpg', 'home-walnut.jpg', 'home-oak.jpg'],
+    note: '',
+    desc: '거실 · 침실 메인 공간 향 오브제', price: 129000
+  },
+  {
+    id: 'o-moon', sub: 'LIMITED EDITION', title: '달항아리 에디션',
+    img: 'final-moon-jar.jpg',
+    imgs: ['final-moon-jar.jpg', 'moon-basalt.jpg', 'moon-walnut.jpg', 'moon-oak.jpg'],
+    note: '',
+    desc: '조선 백자 비례 · 갤러리 에디션', price: 149000
+  },
+  {
+    id: 'o-car', sub: 'CAR CUPHOLDER', title: '테이퍼드 컬럼 (차량용)',
+    img: 'final-car-column.jpg',
+    imgs: ['final-car-column.jpg', 'car-basalt.jpg', 'car-walnut.jpg', 'car-oak.jpg'],
+    note: '',
+    desc: '차량 컵홀더 · 데스크 슬림핏', price: 89000
+  }
+];
+
+const CAPSULES = [
+  { id: 'c-wood', name: '샌달우드 · 시더', note: '차분한 마른 나무와 온기', color: '#7D6652', price: 6900 },
+  { id: 'c-citrus', name: '베르가못 · 유자', note: '맑고 청량한 오전 햇살', color: '#DFC78B', price: 6900 },
+  { id: 'c-musk', name: '화이트 머스크', note: '포근하고 깨끗한 살냄새', color: '#EAE6DF', price: 6900 },
+  { id: 'c-tea', name: '화이트 티 · 세이지', note: '갤러리처럼 정갈한 찻잎', color: '#9CAE9E', price: 6900 },
+  { id: 'c-linen', name: '호텔 린넨', note: '갓 세탁한 바삭한 침구', color: '#C9D6DE', price: 6900 },
+  { id: 'c-vetiver', name: '베티버 · 어스', note: '비 갠 뒤 흙과 풀뿌리', color: '#6E755B', price: 6900 }
+];
+
+function getLikes() {
+  try { return JSON.parse(localStorage.getItem('mall_likes') || '{}'); } catch { return {}; }
+}
+function saveLikes(v) { localStorage.setItem('mall_likes', JSON.stringify(v)); }
+
+function getCart() {
+  try { return JSON.parse(localStorage.getItem('mall_cart') || '{}'); } catch { return {}; }
+}
+function saveCart(v) { localStorage.setItem('mall_cart', JSON.stringify(v)); }
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+function addItem(key, meta) {
+  const cart = getCart();
+  if (!cart[key]) cart[key] = { ...meta, qty: 0 };
+  cart[key].qty += 1;
+  saveCart(cart);
+  renderCart();
+  showToast(`${meta.name} 담았어요`);
+}
+
+function renderGallery(targetId) {
+  const likes = getLikes();
+  const el = document.getElementById(targetId);
+  el.innerHTML = GALLERY.map(g => {
+    const liked = !!likes[g.id];
+    const count = g.baseLikes + (liked ? 1 : 0);
+    return `
+      <article class="g-card">
+        <div class="g-img-wrap">
+          <img src="${g.img}" alt="${g.title}">
+          <div class="rank-badge">${g.rank}</div>
+          <button class="like-btn ${liked ? 'liked' : ''}" type="button" data-like="${g.id}">
+            ♥ ${count}
+          </button>
+        </div>
+        <div class="g-body">
+          <div class="g-meta">${g.author} · ${g.room}</div>
+          <h3 class="g-title">${g.title}</h3>
+          <div class="tag-row">${g.tags.map(t => `<span class="recipe-tag">${t}</span>`).join('')}</div>
+          <div class="g-foot">
+            <button class="btn-mini" type="button" data-bundle="${g.id}">이 조합 캡슐 ${g.bundle.length}개 한 번에 담기</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+const selColors = { 'o-home': 0, 'o-moon': 0, 'o-car': 0 };
+function renderProducts() {
+  const el = document.getElementById('prodGrid');
+  el.innerHTML = OBJECTS.map(p => {
+    const ci = selColors[p.id] || 0;
+    const cname = COLORS[ci].name;
+    const currentImg = (p.imgs && p.imgs[ci]) ? p.imgs[ci] : p.img;
+    return `
+      <article class="p-card">
+        <div class="p-img"><img src="${currentImg}" alt="${p.title} ${cname}"></div>
+        <div class="p-body">
+          <div class="p-sub">${p.sub}</div>
+          <h3 class="p-title">${p.title}</h3>
+          <div style="font-size:13px;color:var(--quiet);">${p.desc}</div>
+          <div class="swatches">
+            ${COLORS.map((c, idx) => `<button type="button" class="swatch ${idx===ci?'active':''}" style="background:${c.hex}" title="${c.name}" data-swatch="${p.id}" data-ci="${idx}"></button>`).join('')}
+          </div>
+          <div class="p-color-name">선택 마감: <strong>${cname}</strong></div>
+          ${p.note ? `<div style="font-size:11.5px;color:var(--quiet);line-height:1.35;">${p.note}</div>` : ''}
+          <div class="p-price">예상가 ${p.price.toLocaleString()}원</div>
+          <div class="g-foot">
+            <button class="btn-mini" type="button" data-add-obj="${p.id}">사전 장바구니 담기</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function renderCapsules() {
+  const el = document.getElementById('capGrid');
+  el.innerHTML = CAPSULES.map(c => `
+    <div class="cap-item">
+      <div class="cap-dot" style="background:${c.color}"></div>
+      <div class="cap-info">
+        <div class="cap-name">${c.name}</div>
+        <div class="cap-note">${c.note}</div>
+        <div class="cap-price">6,900원 <span style="font-weight:400;color:var(--quiet);font-size:11.5px;">(4개+ 6,200원)</span></div>
+      </div>
+      <button class="btn-add" type="button" data-add-cap="${c.id}">+ 담기</button>
+    </div>
+  `).join('');
+}
+
+function renderCart() {
+  const cart = getCart();
+  const entries = Object.entries(cart).filter(([,v]) => v.qty > 0);
+  const totalQty = entries.reduce((s,[,v]) => s + v.qty, 0);
+  document.getElementById('cartCount').textContent = totalQty;
+
+  const capQty = entries.filter(([,v]) => v.kind === 'capsule').reduce((s,[,v]) => s + v.qty, 0);
+  const objQty = entries.filter(([,v]) => v.kind === 'object').reduce((s,[,v]) => s + v.qty, 0);
+  const capDiscounted = capQty >= 4;
+  const freeShip = capQty >= 3 || objQty >= 1;
+
+  const notice = document.getElementById('shipNotice');
+  const bar = document.getElementById('shipBar');
+  if (capQty >= 4) {
+    notice.innerHTML = '<strong>전량 10% 할인 + 무료배송 적용 중!</strong> (캡슐 개당 6,200원)';
+    bar.style.width = '100%';
+  } else if (capQty >= 3) {
+    notice.innerHTML = `<strong>무료배송 달성!</strong> 캡슐 1개만 더 담으면 전량 10% 할인(개당 6,200원)`;
+    bar.style.width = '75%';
+  } else {
+    notice.innerHTML = `캡슐 <strong>${3 - capQty}개</strong> 더 담으면 무료배송 · <strong>${4 - capQty}개</strong> 더 담으면 10% 할인`;
+    bar.style.width = `${Math.min(100, (capQty / 4) * 100)}%`;
+  }
+
+  const list = document.getElementById('cartItems');
+  if (!entries.length) {
+    list.innerHTML = '<div style="padding:28px 0;text-align:center;color:var(--quiet);font-size:13.5px;">장바구니가 비어 있어요.</div>';
+  } else {
+    list.innerHTML = entries.map(([k, v]) => {
+      const unit = (v.kind === 'capsule' && capDiscounted) ? 6200 : v.price;
+      return `
+        <div class="cart-row">
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:13.5px;font-weight:700;">${v.name}</div>
+            <div style="font-size:12px;color:var(--quiet);">${unit.toLocaleString()}원</div>
+          </div>
+          <div class="qty-box">
+            <button class="qty-btn" type="button" data-qty="${k}" data-d="-1">−</button>
+            <span style="min-width:18px;text-align:center;font-weight:700;">${v.qty}</span>
+            <button class="qty-btn" type="button" data-qty="${k}" data-d="1">+</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const rawTotal = entries.reduce((s,[,v]) => s + v.price * v.qty, 0);
+  const discTotal = entries.reduce((s,[,v]) => s + ((v.kind === 'capsule' && capDiscounted) ? 6200 : v.price) * v.qty, 0);
+  const saved = rawTotal - discTotal;
+  const ship = entries.length ? (freeShip ? 0 : 3000) : 0;
+
+  document.getElementById('cartTotals').innerHTML = `
+    <div class="tot-line"><span>상품 금액</span><span>${rawTotal.toLocaleString()}원</span></div>
+    <div class="tot-line" style="color:var(--brass);"><span>4개+ 10% 할인</span><span>-${saved.toLocaleString()}원</span></div>
+    <div class="tot-line"><span>배송비</span><span>${ship === 0 ? '무료' : ship.toLocaleString() + '원'}</span></div>
+    <div class="tot-line tot-final"><span>예상 결제 금액</span><span>${(discTotal + ship).toLocaleString()}원</span></div>
+    <div style="font-size:11.5px;color:var(--quiet);margin-top:4px;">* 시연용 장바구니로 실제 결제는 이루어지지 않습니다.</div>
+  `;
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.nav-pill').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  ['gallery','objects','capsules','contest'].forEach(id => {
+    document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('click', e => {
+  const nav = e.target.closest('.nav-pill');
+  if (nav) return switchTab(nav.dataset.tab);
+
+  const go = e.target.closest('[data-go]');
+  if (go) return switchTab(go.dataset.go);
+
+  const like = e.target.closest('[data-like]');
+  if (like) {
+    const likes = getLikes();
+    likes[like.dataset.like] = !likes[like.dataset.like];
+    saveLikes(likes);
+    renderGallery('galleryGrid');
+    renderGallery('contestGrid');
+    return;
+  }
+
+  const bundle = e.target.closest('[data-bundle]');
+  if (bundle) {
+    const g = GALLERY.find(x => x.id === bundle.dataset.bundle);
+    const cart = getCart();
+    g.bundle.forEach(cid => {
+      const c = CAPSULES.find(x => x.id === cid);
+      if (!cart[cid]) cart[cid] = { kind: 'capsule', name: `캡슐 · ${c.name}`, price: c.price, qty: 0 };
+      cart[cid].qty += 1;
+    });
+    saveCart(cart);
+    renderCart();
+    showToast(`${g.author}님 조합 ${g.bundle.length}개를 담았어요`);
+    return;
+  }
+
+  const sw = e.target.closest('[data-swatch]');
+  if (sw) {
+    selColors[sw.dataset.swatch] = Number(sw.dataset.ci);
+    renderProducts();
+    return;
+  }
+
+  const addObj = e.target.closest('[data-add-obj]');
+  if (addObj) {
+    const p = OBJECTS.find(x => x.id === addObj.dataset.addObj);
+    const cname = COLORS[selColors[p.id] || 0].name;
+    addItem(`${p.id}-${cname}`, { kind: 'object', name: `${p.title} (${cname})`, price: p.price });
+    return;
+  }
+
+  const addCap = e.target.closest('[data-add-cap]');
+  if (addCap) {
+    const c = CAPSULES.find(x => x.id === addCap.dataset.addCap);
+    addItem(c.id, { kind: 'capsule', name: `캡슐 · ${c.name}`, price: c.price });
+    return;
+  }
+
+  const qtyBtn = e.target.closest('[data-qty]');
+  if (qtyBtn) {
+    const cart = getCart();
+    const k = qtyBtn.dataset.qty;
+    if (cart[k]) {
+      cart[k].qty += Number(qtyBtn.dataset.d);
+      if (cart[k].qty <= 0) delete cart[k];
+      saveCart(cart);
+      renderCart();
+    }
+    return;
+  }
+});
+
+const backdrop = document.getElementById('cartBackdrop');
+document.getElementById('openCart').onclick = () => backdrop.classList.add('open');
+document.getElementById('openCart2').onclick = () => backdrop.classList.add('open');
+document.getElementById('closeCart').onclick = () => backdrop.classList.remove('open');
+backdrop.onclick = e => { if (e.target === backdrop) backdrop.classList.remove('open'); };
+
+document.getElementById('wlForm').onsubmit = e => {
+  e.preventDefault();
+  const val = document.getElementById('wlInput').value.trim();
+  if (!val) return;
+  localStorage.setItem('mall_waitlist', val);
+  const msg = document.getElementById('wlMsg');
+  msg.textContent = `사전 알림 등록 미리보기 완료: ${val}`;
+  msg.classList.remove('hidden');
+  document.getElementById('wlInput').value = '';
+};
+
+const savedWl = localStorage.getItem('mall_waitlist');
+if (savedWl) {
+  const msg = document.getElementById('wlMsg');
+  msg.textContent = `이전 테스트 신청: ${savedWl}`;
+  msg.classList.remove('hidden');
+}
+
+renderGallery('galleryGrid');
+renderGallery('contestGrid');
+renderProducts();
+renderCapsules();
+renderCart();
+</script>
+</body>
+</html>

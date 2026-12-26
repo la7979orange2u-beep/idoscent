@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IDO SCENT</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IDO SCENT">
+<meta name="theme-color" content="#1C1917">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root {
+    --ground: #F4F1EB;
+    --card: #FFFFFF;
+    --fill: #EFEAE1;
+    --line: rgba(34, 28, 22, 0.08);
+    --text: #1B1815;
+    --quiet: #6A6056;
+    --faint: #9B9085;
+    --brass: #9F7A3A;
+    --brass-soft: rgba(159, 122, 58, 0.13);
+    --ink: #1B1815;
+    --on-ink: #FAF7F2;
+    --ok: #1E6B45;
+    --warn: #B45309;
+    --rose: #C24156;
+    --s1: #9F7A3A;
+    --s2: #4A6052;
+    --s3: #7A6B62;
+    --s4: #63493B;
+    --r-card: 22px;
+    --r-in: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #12110F;
+      --card: #1C1A17;
+      --fill: rgba(255, 248, 236, 0.07);
+      --line: rgba(255, 248, 236, 0.10);
+      --text: #F5F1EA;
+      --quiet: #B8AEA2;
+      --faint: #7E756B;
+      --brass: #D4B06E;
+      --brass-soft: rgba(212, 176, 110, 0.15);
+      --ink: #F5F1EA;
+      --on-ink: #161411;
+      --ok: #58C78D;
+      --warn: #FBBF24;
+      --rose: #FB7185;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .app-shell {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 14px 16px calc(96px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 2px 14px;
+  }
+  .brand {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+  }
+  .proto-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--brass);
+    background: var(--brass-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .view { display: none; flex-direction: column; gap: 14px; }
+  .view.active { display: flex; }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--r-card);
+    padding: 18px;
+    border: 1px solid var(--line);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  h2 {
+    margin: 0;
+    font-family: Hahmlet, serif;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .sub-txt { font-size: 12.5px; color: var(--quiet); }
+
+  /* Room strip with + add */
+  .room-strip-wrap { min-width: 0; }
+  .room-pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .room-pills::-webkit-scrollbar { display: none; }
+  .pill {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--quiet);
+    border-radius: 999px;
+    padding: 0 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    flex-shrink: 0;
+  }
+  .pill.active {
+    background: var(--ink);
+    color: var(--on-ink);
+    border-color: var(--ink);
+  }
+  .pill-add {
+    border: 1.5px dashed var(--brass);
+    background: var(--brass-soft);
+    color: var(--brass);
+  }
+  .pill-del {
+    font-size: 14px;
+    opacity: 0.7;
+    padding-left: 2px;
+    line-height: 1;
+  }
+
+  /* Inline add room & post composer sheets */
+  .sheet-box {
+    display: none;
+    background: var(--card);
+    border: 1.5px solid var(--brass);
+    border-radius: var(--r-card);
+    padding: 16px;
+    gap: 10px;
+    flex-direction: column;
+  }
+  .sheet-box.open { display: flex; }
+  .sheet-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .close-btn {
+    border: none;
+    background: var(--fill);
+    color: var(--quiet);
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: inherit;
+  }
+  .field {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--fill);
+    color: var(--text);
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+  }
+  textarea.field { min-height: 70px; resize: vertical; }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--fill);
+    color: var(--quiet);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 36px;
+    font-family: inherit;
+  }
+  .chip.active {
+    background: var(--ink);
+    color: var(--on-ink);
+    border-color: var(--ink);
+  }
+
+  /* Hero Device */
+  .hero-device {
+    background: linear-gradient(155deg, #27221C 0%, #3A3229 55%, #1E1A16 100%);
+    color: #FBF7F0;
+    border-radius: 26px;
+    padding: 22px 20px;
+    transition: opacity 200ms ease;
+  }
+  .hero-device.off {
+    background: linear-gradient(155deg, #3A3733 0%, #2B2825 100%);
+    opacity: 0.90;
+  }
+  .hd-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .hd-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: #E7C98A;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #58C78D;
+    display: inline-block;
+  }
+  .hero-device.off .dot { background: #8A8278; }
+  .hero-device.off .hd-status { color: rgba(251,247,240,0.65); }
+  .hd-title {
+    font-family: Hahmlet, serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+  .hd-sub {
+    font-size: 13px;
+    color: rgba(251,247,240,0.74);
+    margin-top: 3px;
+  }
+  .pwr-btn {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(231, 201, 138, 0.55);
+    background: rgba(231, 201, 138, 0.16);
+    color: #FBF7F0;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-family: inherit;
+  }
+  .hero-device.off .pwr-btn {
+    border-color: rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.06);
+    color: rgba(251,247,240,0.7);
+  }
+
+  /* Touch Intensity Steps */
+  .intensity-box {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,248,236,0.12);
+  }
+  .int-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: rgba(251,247,240,0.85);
+    margin-bottom: 10px;
+  }
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .step-btn {
+    min-height: 48px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,248,236,0.16);
+    background: rgba(255,248,236,0.06);
+    color: rgba(251,247,240,0.70);
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: transform 100ms, background 150ms, border-color 150ms;
+  }
+  .step-btn:active { transform: scale(.96); }
+  .step-btn strong { font-size: 15px; line-height: 1; }
+  .step-btn span { font-size: 10.5px; opacity: 0.85; }
+  .step-btn.lit {
+    background: rgba(212, 176, 110, 0.24);
+    border-color: rgba(231, 201, 138, 0.55);
+    color: #FFF7E8;
+  }
+  .step-btn.active {
+    background: #D4B06E;
+    border-color: #E7C98A;
+    color: #1B1815;
+    font-weight: 700;
+  }
+  .hero-toast {
+    font-size: 12.5px;
+    color: #E7C98A;
+    margin-top: 8px;
+    min-height: 16px;
+    text-align: right;
+  }
+
+  /* Capsules */
+  .slots-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .slot-box {
+    background: var(--fill);
+    border-radius: var(--r-in);
+    padding: 13px 12px;
+    border: 1px solid var(--line);
+  }
+  .slot-no {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--quiet);
+    display: flex;
+    justify-content: space-between;
+  }
+  .slot-name { font-size: 14px; font-weight: 700; margin-top: 4px; }
+  .slot-bar {
+    height: 6px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 999px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  @media (prefers-color-scheme: dark) {
+    .slot-bar { background: rgba(255,255,255,0.12); }
+  }
+  .slot-fill { height: 100%; border-radius: 999px; }
+  .slot-pct { font-size: 12px; font-weight: 600; margin-top: 5px; color: var(--quiet); }
+  .low-warn { color: var(--warn); }
+
+  /* StyleHint-style Scent Feed */
+  .upload-mini-btn {
+    border: none;
+    background: var(--ink);
+    color: var(--on-ink);
+    border-radius: 999px;
+    padding: 0 13px;
+    min-height: 36px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .search-wrap {
+    margin-bottom: 10px;
+  }
+  .filter-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .filter-strip::-webkit-scrollbar { display: none; }
+  .f-tab {
+    border: 1px solid var(--line);
+    background: var(--fill);
+    color: var(--quiet);
+    border-radius: 999px;
+    padding: 0 13px;
+    min-height: 38px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    flex-shrink: 0;
+  }
+  .f-tab.active {
+    background: var(--brass);
+    color: #FFFFFF;
+    border-color: var(--brass);
+  }
+  .feed-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .feed-card {
+    background: var(--fill);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .fc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .fc-author {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .fc-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--brass);
+    border: 1px solid var(--line);
+  }
+  .fc-title {
+    font-family: Hahmlet, serif;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .fc-desc {
+    font-size: 13px;
+    color: var(--quiet);
+    margin-top: 4px;
+    line-height: 1.45;
+  }
+  .mini-blend-bar {
+    display: flex;
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    gap: 1.5px;
+    margin: 10px 0 6px;
+  }
+  .fc-ratio {
+    font-size: 11.5px;
+    color: var(--quiet);
+    margin-bottom: 10px;
+  }
+  .fc-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .fc-act {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 0 11px;
+    min-height: 36px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .fc-act.liked { color: var(--rose); border-color: rgba(194,65,86,0.35); }
+  .fc-act.saved { color: var(--brass); border-color: var(--brass); background: var(--brass-soft); }
+  .fc-apply {
+    margin-left: auto;
+    border: none;
+    background: var(--ink);
+    color: var(--on-ink);
+    border-radius: 999px;
+    padding: 0 14px;
+    min-height: 36px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 22px 10px;
+    font-size: 13.5px;
+    color: var(--quiet);
+  }
+
+  /* Blend */
+  .mood-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mood-btn {
+    background: var(--fill);
+    border: 1px solid var(--line);
+    border-radius: var(--r-in);
+    padding: 12px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text);
+    min-height: 54px;
+  }
+  .mood-btn.active {
+    background: var(--brass-soft);
+    border-color: var(--brass);
+  }
+  .mood-t { font-size: 14px; font-weight: 700; }
+  .mood-d { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+  .blend-bar {
+    display: flex;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    gap: 2px;
+    margin: 12px 0 14px;
+  }
+  .blend-seg { height: 100%; transition: width 220ms ease; }
+  .slider-row { margin-bottom: 12px; }
+  .slider-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 6px;
+    accent-color: #D4B06E;
+    cursor: pointer;
+  }
+  .primary-btn {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 999px;
+    border: none;
+    background: var(--ink);
+    color: var(--on-ink);
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .primary-btn:active { transform: scale(.985); }
+  .toast {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ok);
+    text-align: center;
+    min-height: 18px;
+  }
+
+  /* Toggle switches */
+  .set-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .set-row:last-child { border-bottom: none; }
+  .set-t { font-size: 14.5px; font-weight: 600; }
+  .set-d { font-size: 12.5px; color: var(--quiet); margin-top: 2px; }
+  .switch { position: relative; width: 48px; height: 28px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .track {
+    position: absolute; inset: 0;
+    background: rgba(120,110,100,0.28);
+    border-radius: 999px;
+    transition: 180ms;
+    cursor: pointer;
+  }
+  .track::before {
+    content: "";
+    position: absolute;
+    width: 22px; height: 22px;
+    left: 3px; top: 3px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    transition: 180ms;
+  }
+  .switch input:checked + .track { background: var(--ink); }
+  .switch input:checked + .track::before { transform: translateX(20px); background: var(--on-ink); }
+
+  /* Shop */
+  .ship-bar {
+    background: var(--brass-soft);
+    border-radius: var(--r-in);
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .ship-track {
+    height: 6px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 999px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .ship-fill { height: 100%; background: var(--brass); border-radius: 999px; transition: width 220ms ease; }
+  .prod-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .prod-row:last-child { border-bottom: none; }
+  .prod-name { font-size: 14.5px; font-weight: 700; }
+  .prod-note { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+  .prod-price { font-size: 13.5px; font-weight: 700; margin-top: 3px; color: var(--brass); }
+  .qty-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--fill);
+    border-radius: 999px;
+    padding: 4px;
+  }
+  .qty-btn {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: var(--card);
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .qty-val { min-width: 18px; text-align: center; font-size: 14px; font-weight: 700; }
+  .total-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 700;
+    padding-top: 12px;
+    margin-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Bottom Tabs */
+  .nav-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    z-index: 20;
+  }
+  .nav-inner {
+    width: 100%;
+    max-width: 560px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    padding: 7px 4px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 44px;
+    font-family: inherit;
+  }
+  .nav-btn.active {
+    background: var(--fill);
+    color: var(--text);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">IDO SCENT</div>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <button id="point-badge-btn" class="proto-badge" style="border:1px solid var(--brass); cursor:pointer; font-family:inherit;">1,800 P</button>
+      <span class="proto-badge">v4</span>
+    </div>
+  </header>
+
+  <!-- Point Wallet Sheet -->
+  <div class="sheet-box" id="point-sheet" style="margin-bottom:14px;">
+    <div class="sheet-title">
+      <span>내 포인트 · 적립 내역</span>
+      <button class="close-btn" id="close-point-sheet">×</button>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:baseline; background:var(--brass-soft); padding:12px 14px; border-radius:14px;">
+      <span class="sub-txt" style="font-weight:700; color:var(--text);">사용 가능 포인트</span>
+      <strong id="point-sheet-total" style="font-size:22px; color:var(--brass);">1,800 P</strong>
+    </div>
+    <div class="sub-txt">주문당 결제액의 최대 30%까지 캐시처럼 사용 · 정품 기기 등록/구매 계정 적립 (유효기간 6개월)</div>
+    <div id="point-history" style="display:flex; flex-direction:column; gap:6px; font-size:13px;"></div>
+  </div>
+
+  <!-- 1. HOME -->
+  <section class="view active" id="view-home">
+    <!-- Dynamic rooms with + add -->
+    <div class="room-strip-wrap">
+      <div class="room-pills" id="room-pills"></div>
+    </div>
+
+    <!-- Add Room Sheet -->
+    <div class="sheet-box" id="add-room-sheet">
+      <div class="sheet-title">
+        <span>새 공간 추가하기</span>
+        <button class="close-btn" id="close-room-sheet">×</button>
+      </div>
+      <input class="field" id="new-room-name" placeholder="공간 이름 (예: 서재, 드레스룸, 현관, 아이방)" maxlength="12">
+      <div class="chip-row" id="model-chips">
+        <button class="chip active" data-model="항아리1">항아리1 (홈 시그니처)</button>
+        <button class="chip" data-model="달항아리">달항아리 (에디션)</button>
+        <button class="chip" data-model="컬럼">테이퍼드 컬럼 (차량용)</button>
+      </div>
+      <button class="primary-btn" id="confirm-add-room">이 공간 추가</button>
+    </div>
+
+    <!-- Hero Device with tactile touch intensity -->
+    <div class="hero-device" id="hero-device">
+      <div class="hd-top">
+        <div>
+          <div class="hd-status"><span class="dot"></span><span id="power-label">발향 중 · 자동 밀폐 대기</span></div>
+          <div class="hd-title" id="active-recipe-name">Warm Fireplace</div>
+          <div class="hd-sub" style="display:flex; align-items:center; gap:6px;">
+            <span id="room-subtitle">거실 · 항아리1</span>
+            <button id="edit-room-btn" style="border:1px solid rgba(231,201,138,0.45); background:rgba(255,248,236,0.08); color:#E7C98A; border-radius:999px; padding:2px 9px; font-size:11px; font-weight:600; cursor:pointer; font-family:inherit;">이름 수정</button>
+          </div>
+        </div>
+        <button class="pwr-btn" id="power-btn">ON</button>
+      </div>
+      <div id="rename-row" style="display:none; margin-top:10px; gap:6px;">
+        <input class="field" id="rename-room-input" placeholder="새 공간 이름 (예: 공간1, 서재, 안방)" maxlength="12" style="min-height:38px; padding:6px 10px; font-size:13px;">
+        <button id="rename-room-save" style="border:none; background:#D4B06E; color:#1B1815; border-radius:10px; padding:0 14px; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; font-family:inherit;">저장</button>
+      </div>
+      <div class="intensity-box">
+        <div class="int-row">
+          <span>터치 발향 강도</span>
+          <strong id="intensity-val">3단계 · 표준</strong>
+        </div>
+        <div class="step-grid" id="step-grid">
+          <button class="step-btn" data-step="1"><strong>1</strong><span>은은</span></button>
+          <button class="step-btn" data-step="2"><strong>2</strong><span>부드</span></button>
+          <button class="step-btn" data-step="3"><strong>3</strong><span>표준</span></button>
+          <button class="step-btn" data-step="4"><strong>4</strong><span>풍부</span></button>
+          <button class="step-btn" data-step="5"><strong>5</strong><span>터보</span></button>
+        </div>
+        <div class="hero-toast" id="hero-toast"></div>
+      </div>
+    </div>
+
+    <!-- 4 Capsules -->
+    <div class="card">
+      <div class="card-head">
+        <h2>장착된 4캡슐 잔량</h2>
+        <span class="sub-txt">자동 인식 (예시)</span>
+      </div>
+      <div class="slots-grid">
+        <div class="slot-box">
+          <div class="slot-no"><span>SLOT 1</span><span>우디</span></div>
+          <div class="slot-name">베르가못 우드</div>
+          <div class="slot-bar"><div class="slot-fill" style="width:82%; background:var(--s1);"></div></div>
+          <div class="slot-pct">82% 남음 · 약 24일</div>
+        </div>
+        <div class="slot-box">
+          <div class="slot-no"><span>SLOT 2</span><span>그린</span></div>
+          <div class="slot-name">시더 인센스</div>
+          <div class="slot-bar"><div class="slot-fill" style="width:64%; background:var(--s2);"></div></div>
+          <div class="slot-pct">64% 남음 · 약 19일</div>
+        </div>
+        <div class="slot-box">
+          <div class="slot-no"><span>SLOT 3</span><span>머스크</span></div>
+          <div class="slot-name">화이트 머스크</div>
+          <div class="slot-bar"><div class="slot-fill" style="width:91%; background:var(--s3);"></div></div>
+          <div class="slot-pct">91% 남음 · 약 27일</div>
+        </div>
+        <div class="slot-box">
+          <div class="slot-no"><span>SLOT 4</span><span>스모키</span></div>
+          <div class="slot-name">파이어플레이스</div>
+          <div class="slot-bar"><div class="slot-fill" style="width:18%; background:var(--warn);"></div></div>
+          <div class="slot-pct low-warn">18% 남음 · 교체 추천</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- StyleHint-style Scent Discovery Feed -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>향 탐방 · 주간 콘테스트</h2>
+          <div class="sub-txt">이번 주 최고 좋아요 TOP 1 → 3,000 P 적립!</div>
+        </div>
+        <button class="upload-mini-btn" id="open-post-sheet">+ 올리고 300P</button>
+      </div>
+      <div id="weekly-leader" style="background:var(--brass-soft); border:1px solid rgba(159,122,58,0.28); border-radius:14px; padding:10px 12px; font-size:12.5px; margin-bottom:10px;"></div>
+
+      <!-- Post Composer -->
+      <div class="sheet-box" id="post-sheet" style="margin-bottom:12px;">
+        <div class="sheet-title">
+          <span>내 향 조합 공유하기</span>
+          <button class="close-btn" id="close-post-sheet">×</button>
+        </div>
+        <div class="sub-txt" id="post-ratio-preview">현재 조합 비율이 함께 올라가요</div>
+        <input class="field" id="post-title" placeholder="제목 (예: 비 오는 밤 우리 집 거실)" maxlength="24">
+        <textarea class="field" id="post-desc" placeholder="어떤 분위기의 향인지 편하게 적어 주세요 (예: 창문 살짝 열고 들으면 호텔 라운지 같아요)"></textarea>
+        <input class="field" id="post-tags" placeholder="검색 태그 (예: 거실, 비 오는 날, 우디)">
+        <button class="primary-btn" id="submit-post">향 탐방 피드에 올리기</button>
+      </div>
+
+      <div class="search-wrap">
+        <input class="field" id="feed-search" placeholder="분위기·공간·향 검색 (예: 호텔, 비 오는 날, 차량, 우디)">
+      </div>
+
+      <div class="filter-strip" id="feed-filters">
+        <button class="f-tab active" data-filter="all">전체</button>
+        <button class="f-tab" data-filter="best">나의 베스트</button>
+        <button class="f-tab" data-filter="ido">이도 추천</button>
+        <button class="f-tab" data-filter="user">유저 픽</button>
+      </div>
+
+      <div class="feed-list" id="feed-list"></div>
+    </div>
+  </section>
+
+  <!-- 2. MY PERFUMER LAB & ARCHIVE -->
+  <section class="view" id="view-blend">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>나도 조향사 · 나의 랩실</h2>
+          <div class="sub-txt">Anyone can be a Perfumer — 나만의 공간 무드 만들기</div>
+        </div>
+        <span class="fc-badge" id="lab-target-room">거실</span>
+      </div>
+
+      <div class="mood-grid">
+        <button class="mood-btn active" data-preset="fireplace">
+          <div class="mood-t">비 오는 저녁</div>
+          <div class="mood-d">Warm Fireplace</div>
+        </button>
+        <button class="mood-btn" data-preset="focus">
+          <div class="mood-t">집중 · 업무</div>
+          <div class="mood-d">Silent Library</div>
+        </button>
+        <button class="mood-btn" data-preset="guest">
+          <div class="mood-t">손님 맞이</div>
+          <div class="mood-d">Hotel Lobby</div>
+        </button>
+        <button class="mood-btn" data-preset="sleep">
+          <div class="mood-t">숙면 · 휴식</div>
+          <div class="mood-d">Linen Night</div>
+        </button>
+      </div>
+
+      <div class="blend-bar">
+        <div class="blend-seg" id="seg1" style="width:20%; background:var(--s1);"></div>
+        <div class="blend-seg" id="seg2" style="width:25%; background:var(--s2);"></div>
+        <div class="blend-seg" id="seg3" style="width:15%; background:var(--s3);"></div>
+        <div class="blend-seg" id="seg4" style="width:40%; background:var(--s4);"></div>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-top"><span>1. 베르가못 우드</span><span id="v1">20%</span></div>
+        <input type="range" min="0" max="100" value="20" id="r1">
+      </div>
+      <div class="slider-row">
+        <div class="slider-top"><span>2. 시더 인센스</span><span id="v2">25%</span></div>
+        <input type="range" min="0" max="100" value="25" id="r2">
+      </div>
+      <div class="slider-row">
+        <div class="slider-top"><span>3. 화이트 머스크</span><span id="v3">15%</span></div>
+        <input type="range" min="0" max="100" value="15" id="r3">
+      </div>
+      <div class="slider-row">
+        <div class="slider-top"><span>4. 파이어플레이스</span><span id="v4">40%</span></div>
+        <input type="range" min="0" max="100" value="40" id="r4">
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+        <input class="field" id="recipe-name-input" placeholder="레시피 이름 붙이기 (예: 우리 집 밤 무드 No.1)" maxlength="24">
+        <input class="field" id="recipe-note-input" placeholder="한 줄 조향 노트 (예: 젖은 나무에 따뜻한 잔향)" maxlength="60">
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="primary-btn" id="apply-blend-btn" style="background:var(--fill); color:var(--text); border:1px solid var(--line);">현재 공간에 적용</button>
+        <button class="primary-btn" id="save-archive-btn">아카이브에 저장</button>
+      </div>
+      <div class="toast" id="blend-toast"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>나의 아카이브</h2>
+          <div class="sub-txt">내가 직접 만든 향 레시피 방</div>
+        </div>
+        <span class="sub-txt" id="archive-count">2개 저장됨</span>
+      </div>
+      <div class="feed-list" id="archive-list"></div>
+    </div>
+  </section>
+
+  <!-- 3. SCHEDULE -->
+  <section class="view" id="view-schedule">
+    <div class="card">
+      <div class="card-head">
+        <h2>스마트 자동화</h2>
+        <span class="sub-txt">향 낭비 방지</span>
+      </div>
+      <div class="set-row">
+        <div>
+          <div class="set-t">귀가 30분 전 켜짐</div>
+          <div class="set-d">평일 오후 6:30 자동 발향 시작</div>
+        </div>
+        <label class="switch"><input type="checkbox" checked data-sw="s_return"><span class="track"></span></label>
+      </div>
+      <div class="set-row">
+        <div>
+          <div class="set-t">재실 감지 센서 연동</div>
+          <div class="set-d">30분간 움직임 없으면 자동 정지·밀폐</div>
+        </div>
+        <label class="switch"><input type="checkbox" checked data-sw="s_presence"><span class="track"></span></label>
+      </div>
+      <div class="set-row">
+        <div>
+          <div class="set-t">수면 자동 종료</div>
+          <div class="set-d">밤 11:30 이후 약한 모드로 전환 후 종료</div>
+        </div>
+        <label class="switch"><input type="checkbox" data-sw="s_sleep"><span class="track"></span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>알림 설정</h2>
+        <span class="sub-txt">언제든 ON/OFF</span>
+      </div>
+      <div class="set-row">
+        <div>
+          <div class="set-t">캡슐 교체 임박 알림</div>
+          <div class="set-d">잔량 20% 이하일 때만 가볍게 안내</div>
+        </div>
+        <label class="switch"><input type="checkbox" checked data-sw="s_alert_cap"><span class="track"></span></label>
+      </div>
+      <div class="set-row">
+        <div>
+          <div class="set-t">오늘의 AI 향 추천</div>
+          <div class="set-d">날씨 바뀔 때 아침 1회 제안 (선택)</div>
+        </div>
+        <label class="switch"><input type="checkbox" data-sw="s_alert_ai"><span class="track"></span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SHOP -->
+  <section class="view" id="view-shop">
+    <div class="card">
+      <div class="card-head">
+        <h2>캡슐 리필 샵</h2>
+        <span class="sub-txt">개당 6,900원</span>
+      </div>
+      <div class="ship-bar">
+        <div id="ship-msg">3개(20,700원) 이상 무료배송 · 4개마다 10% 세트 할인!</div>
+        <div class="ship-track"><div class="ship-fill" id="ship-fill" style="width:0%;"></div></div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <div class="prod-row">
+          <div>
+            <div class="prod-name">베르가못 우드</div>
+            <div class="prod-note">시트러스 · 산뜻한 첫 향</div>
+            <div class="prod-price">6,900원</div>
+          </div>
+          <div class="qty-box">
+            <button class="qty-btn" data-d="-1" data-p="p1">−</button>
+            <span class="qty-val" id="q-p1">0</span>
+            <button class="qty-btn" data-d="1" data-p="p1">+</button>
+          </div>
+        </div>
+        <div class="prod-row">
+          <div>
+            <div class="prod-name">시더 인센스</div>
+            <div class="prod-note">편백 · 차분한 숲 잔향</div>
+            <div class="prod-price">6,900원</div>
+          </div>
+          <div class="qty-box">
+            <button class="qty-btn" data-d="-1" data-p="p2">−</button>
+            <span class="qty-val" id="q-p2">0</span>
+            <button class="qty-btn" data-d="1" data-p="p2">+</button>
+          </div>
+        </div>
+        <div class="prod-row">
+          <div>
+            <div class="prod-name">화이트 머스크</div>
+            <div class="prod-note">린넨 · 포근한 호텔 침구</div>
+            <div class="prod-price">6,900원</div>
+          </div>
+          <div class="qty-box">
+            <button class="qty-btn" data-d="-1" data-p="p3">−</button>
+            <span class="qty-val" id="q-p3">0</span>
+            <button class="qty-btn" data-d="1" data-p="p3">+</button>
+          </div>
+        </div>
+        <div class="prod-row">
+          <div>
+            <div class="prod-name">파이어플레이스</div>
+            <div class="prod-note">스모키 · 따뜻한 장작 향</div>
+            <div class="prod-price">6,900원</div>
+          </div>
+          <div class="qty-box">
+            <button class="qty-btn" data-d="-1" data-p="p4">−</button>
+            <span class="qty-val" id="q-p4">1</span>
+            <button class="qty-btn" data-d="1" data-p="p4">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="set-row" style="padding:10px 0;">
+        <div>
+          <div class="set-t">내 포인트 사용 (최대 30%)</div>
+          <div class="set-d" id="shop-point-desc">보유 1,800 P · 0원 어뷰징 방지</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="use-point-toggle"><span class="track"></span></label>
+      </div>
+
+      <div class="set-row" style="padding:10px 0;">
+        <div>
+          <div class="set-t">격달 정기구독 (무료배송)</div>
+          <div class="set-d">언제든 건너뛰기 · 해지 자유</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="sub-toggle"><span class="track"></span></label>
+      </div>
+
+      <div class="total-line">
+        <span id="total-label">총 1개 · 배송비 3,000원</span>
+        <span id="total-amt">9,900원</span>
+      </div>
+      <div style="margin-top:12px;">
+        <a class="primary-btn" style="display:flex; align-items:center; justify-content:center; text-decoration:none;" href="../">IDO SCENT 갤러리 자사몰 보기</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-tab="home">홈</button>
+    <button class="nav-btn" data-tab="blend">나의 랩실</button>
+    <button class="nav-btn" data-tab="schedule">스케줄</button>
+    <button class="nav-btn" data-tab="shop">캡슐 샵</button>
+  </div>
+</nav>
+
+<script>
+  const intLabels = ["1단계 · 은은함", "2단계 · 부드러움", "3단계 · 표준", "4단계 · 풍부함", "5단계 · 터보"];
+  const navBtns = document.querySelectorAll(".nav-btn");
+  navBtns.forEach(b => b.addEventListener("click", () => {
+    navBtns.forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.getElementById("view-" + b.dataset.tab).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }));
+
+  // 0. Points Wallet & Anti-abuse
+  let points = 1800;
+  let pointLogs = [
+    { label: "주간 콘테스트 TOP 5 선정", delta: "+1,000 P", date: "12.21" },
+    { label: "거실 향 조합 업로드 (주 1회 한도)", delta: "+300 P", date: "12.19" },
+    { label: "첫 정품 기기 등록 웰컴", delta: "+500 P", date: "12.18" }
+  ];
+  try {
+    const sp = localStorage.getItem("proto_points_v4");
+    if (sp !== null) points = Number(sp);
+    const sl = localStorage.getItem("proto_point_logs_v4");
+    if (sl) pointLogs = JSON.parse(sl);
+  } catch (e) {}
+  function addPoints(amount, label) {
+    points += amount;
+    const now = new Date();
+    const date = `${now.getMonth()+1}.${String(now.getDate()).padStart(2,"0")}`;
+    pointLogs.unshift({ label, delta: `${amount >= 0 ? "+" : ""}${amount.toLocaleString()} P`, date });
+    localStorage.setItem("proto_points_v4", String(points));
+    localStorage.setItem("proto_point_logs_v4", JSON.stringify(pointLogs));
+    renderPoints();
+  }
+  function renderPoints() {
+    document.getElementById("point-badge-btn").textContent = `${points.toLocaleString()} P`;
+    document.getElementById("point-sheet-total").textContent = `${points.toLocaleString()} P`;
+    document.getElementById("shop-point-desc").textContent = `보유 ${points.toLocaleString()} P · 0원 어뷰징 방지`;
+    const hist = document.getElementById("point-history");
+    hist.innerHTML = pointLogs.slice(0, 6).map(l => `
+      <div style="display:flex; justify-content:space-between; padding:7px 2px; border-bottom:1px solid var(--line);">
+        <span>${l.label} <span class="sub-txt">${l.date}</span></span>
+        <strong style="color:${l.delta.startsWith("+") ? "var(--ok)" : "var(--rose)"};">${l.delta}</strong>
+      </div>
+    `).join("");
+  }
+  document.getElementById("point-badge-btn").addEventListener("click", () => {
+    document.getElementById("point-sheet").classList.toggle("open");
+  });
+  document.getElementById("close-point-sheet").addEventListener("click", () => {
+    document.getElementById("point-sheet").classList.remove("open");
+  });
+  renderPoints();
+
+  // 1. Dynamic Rooms (+ add / remove)
+  const defaultRooms = [
+    { id: "r_living", name: "거실", model: "항아리1", on: true, intensity: 3, recipe: "Warm Fireplace" },
+    { id: "r_bed", name: "침실", model: "달항아리", on: true, intensity: 2, recipe: "Linen Night" },
+    { id: "r_car", name: "차량", model: "컬럼", on: false, intensity: 2, recipe: "Silent Library" }
+  ];
+  let rooms = defaultRooms;
+  try {
+    const saved = localStorage.getItem("proto_rooms_v2");
+    if (saved) rooms = JSON.parse(saved);
+  } catch (e) {}
+  let activeRoomId = rooms[0].id;
+
+  function saveRooms() {
+    localStorage.setItem("proto_rooms_v2", JSON.stringify(rooms));
+  }
+  function getActiveRoom() {
+    return rooms.find(r => r.id === activeRoomId) || rooms[0];
+  }
+  function flashHero(msg) {
+    const el = document.getElementById("hero-toast");
+    el.textContent = msg;
+    setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 2200);
+  }
+
+  function renderRooms() {
+    const wrap = document.getElementById("room-pills");
+    wrap.innerHTML = "";
+    rooms.forEach(room => {
+      const btn = document.createElement("button");
+      btn.className = "pill" + (room.id === activeRoomId ? " active" : "");
+      btn.textContent = `${room.name} · ${room.model}`;
+      if (rooms.length > 1) {
+        const del = document.createElement("span");
+        del.className = "pill-del";
+        del.textContent = "×";
+        del.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          rooms = rooms.filter(r => r.id !== room.id);
+          if (activeRoomId === room.id) activeRoomId = rooms[0].id;
+          saveRooms();
+          renderRooms();
+          renderHero();
+        });
+        btn.appendChild(del);
+      }
+      btn.addEventListener("click", () => {
+        activeRoomId = room.id;
+        renderRooms();
+        renderHero();
+      });
+      wrap.appendChild(btn);
+    });
+    const addBtn = document.createElement("button");
+    addBtn.className = "pill pill-add";
+    addBtn.textContent = "+ 공간 추가";
+    addBtn.addEventListener("click", () => {
+      document.getElementById("add-room-sheet").classList.toggle("open");
+    });
+    wrap.appendChild(addBtn);
+  }
+
+  function renderHero() {
+    const r = getActiveRoom();
+    const hero = document.getElementById("hero-device");
+    hero.classList.toggle("off", !r.on);
+    document.getElementById("power-btn").textContent = r.on ? "ON" : "OFF";
+    document.getElementById("power-label").textContent = r.on ? "발향 중 · 자동 밀폐 대기" : "정지 · 캡슐 밀폐됨";
+    document.getElementById("active-recipe-name").textContent = r.recipe;
+    document.getElementById("room-subtitle").textContent = `${r.name} · ${r.model}`;
+    const labTarget = document.getElementById("lab-target-room");
+    if (labTarget) labTarget.textContent = `${r.name} · ${r.model}`;
+    document.getElementById("intensity-val").textContent = intLabels[r.intensity - 1];
+    document.querySelectorAll(".step-btn").forEach(sb => {
+      const s = Number(sb.dataset.step);
+      sb.classList.toggle("lit", s < r.intensity);
+      sb.classList.toggle("active", s === r.intensity);
+    });
+  }
+
+  document.getElementById("power-btn").addEventListener("click", () => {
+    const r = getActiveRoom();
+    r.on = !r.on;
+    saveRooms();
+    renderHero();
+  });
+
+  // Rename active room inline (공간1, 공간2, 서재 등)
+  document.getElementById("edit-room-btn").addEventListener("click", () => {
+    const row = document.getElementById("rename-row");
+    const inp = document.getElementById("rename-room-input");
+    const opening = row.style.display !== "flex";
+    row.style.display = opening ? "flex" : "none";
+    if (opening) {
+      inp.value = getActiveRoom().name;
+      inp.focus();
+    }
+  });
+  document.getElementById("rename-room-save").addEventListener("click", () => {
+    const inp = document.getElementById("rename-room-input");
+    const next = (inp.value || "").trim();
+    if (next) {
+      const r = getActiveRoom();
+      r.name = next;
+      saveRooms();
+      renderRooms();
+      renderHero();
+      flashHero(`공간 이름이 "${next}"(으)로 바뀌었어요!`);
+    }
+    document.getElementById("rename-row").style.display = "none";
+  });
+
+  document.querySelectorAll(".step-btn").forEach(sb => sb.addEventListener("click", () => {
+    const r = getActiveRoom();
+    r.intensity = Number(sb.dataset.step);
+    r.on = true;
+    saveRooms();
+    renderHero();
+    flashHero(`${r.name} 발향 강도 ${r.intensity}단계로 변경됐어요`);
+  }));
+
+  let pickedModel = "항아리1";
+  document.querySelectorAll("#model-chips .chip").forEach(c => c.addEventListener("click", () => {
+    document.querySelectorAll("#model-chips .chip").forEach(x => x.classList.remove("active"));
+    c.classList.add("active");
+    pickedModel = c.dataset.model;
+  }));
+  document.getElementById("close-room-sheet").addEventListener("click", () => {
+    document.getElementById("add-room-sheet").classList.remove("open");
+  });
+  document.getElementById("confirm-add-room").addEventListener("click", () => {
+    const inp = document.getElementById("new-room-name");
+    const name = (inp.value || "").trim() || "새 공간";
+    const id = "r_" + Date.now();
+    rooms.push({ id, name, model: pickedModel, on: true, intensity: 3, recipe: "Hotel Lobby" });
+    activeRoomId = id;
+    inp.value = "";
+    document.getElementById("add-room-sheet").classList.remove("open");
+    saveRooms();
+    renderRooms();
+    renderHero();
+    flashHero(`${name} · ${pickedModel} 추가 완료!`);
+  });
+
+  // 2. AI Blend state
+  const presets = {
+    fireplace: { vals: [20, 25, 15, 40], name: "Warm Fireplace" },
+    focus: { vals: [35, 45, 15, 5], name: "Silent Library" },
+    guest: { vals: [45, 15, 35, 5], name: "Hotel Lobby" },
+    sleep: { vals: [10, 20, 65, 5], name: "Linen Night" }
+  };
+  let currentRecipe = "Warm Fireplace";
+  function getNormBlend() {
+    const raw = [1,2,3,4].map(i => Number(document.getElementById("r"+i).value));
+    const sum = raw.reduce((a,b) => a+b, 0) || 1;
+    return raw.map(v => Math.round((v / sum) * 100));
+  }
+  function renderBlend() {
+    const pcts = getNormBlend();
+    pcts.forEach((pct, idx) => {
+      document.getElementById("v"+(idx+1)).textContent = pct + "%";
+      document.getElementById("seg"+(idx+1)).style.width = pct + "%";
+    });
+  }
+  [1,2,3,4].forEach(i => document.getElementById("r"+i).addEventListener("input", () => {
+    currentRecipe = "나만의 커스텀 향";
+    renderBlend();
+  }));
+  document.querySelectorAll(".mood-btn").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".mood-btn").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+    const pr = presets[btn.dataset.preset];
+    currentRecipe = pr.name;
+    pr.vals.forEach((v, idx) => { document.getElementById("r"+(idx+1)).value = v; });
+    renderBlend();
+  }));
+  document.getElementById("apply-blend-btn").addEventListener("click", () => {
+    const r = getActiveRoom();
+    const typed = (document.getElementById("recipe-name-input").value || "").trim();
+    const finalName = typed || currentRecipe;
+    r.recipe = finalName;
+    r.on = true;
+    saveRooms();
+    renderHero();
+    const t = document.getElementById("blend-toast");
+    t.textContent = `${r.name}에 "${finalName}" 적용했어요!`;
+    setTimeout(() => t.textContent = "", 2400);
+  });
+
+  // 2-1. My Archive (내가 만든 향 레시피 방)
+  const defaultArchive = [
+    {
+      id: "a1", title: "비 오는 밤, 내 방 No.1",
+      note: "조용히 음악 틀고 창밖 빗소리 들을 때 제일 좋아하는 비율",
+      vals: [20, 30, 15, 35], date: "2026.12.25"
+    },
+    {
+      id: "a2", title: "월요일 아침 리셋",
+      note: "출근 전 정신 맑아지는 우디·시트러스 조합",
+      vals: [45, 30, 20, 5], date: "2026.12.24"
+    }
+  ];
+  let archive = defaultArchive;
+  try {
+    const sa = localStorage.getItem("proto_archive_v3");
+    if (sa) archive = JSON.parse(sa);
+  } catch (e) {}
+  function saveArchive() {
+    localStorage.setItem("proto_archive_v3", JSON.stringify(archive));
+  }
+  function renderArchive() {
+    const wrap = document.getElementById("archive-list");
+    const cnt = document.getElementById("archive-count");
+    if (!wrap) return;
+    cnt.textContent = `${archive.length}개 저장됨`;
+    wrap.innerHTML = "";
+    if (archive.length === 0) {
+      wrap.innerHTML = `<div class="empty-state">아직 저장한 레시피가 없어요.<br>위에서 비율을 맞추고 아카이브에 저장해 보세요!</div>`;
+      return;
+    }
+    archive.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "feed-card";
+      const [u1, u2, u3, u4] = item.vals;
+      card.innerHTML = `
+        <div class="fc-head">
+          <span class="fc-title" style="font-size:15px;">${item.title}</span>
+          <span class="sub-txt">${item.date}</span>
+        </div>
+        <div class="fc-desc">${item.note}</div>
+        <div class="mini-blend-bar">
+          <div style="width:${u1}%; background:var(--s1);"></div>
+          <div style="width:${u2}%; background:var(--s2);"></div>
+          <div style="width:${u3}%; background:var(--s3);"></div>
+          <div style="width:${u4}%; background:var(--s4);"></div>
+        </div>
+        <div class="fc-ratio">우드 ${u1} · 시더 ${u2} · 머스크 ${u3} · 스모키 ${u4}</div>
+        <div class="fc-actions" style="flex-wrap:wrap;">
+          <button class="fc-act arch-load">불러오기</button>
+          <button class="fc-act arch-share">향 탐방 공유</button>
+          <button class="fc-act arch-del" style="color:var(--rose);">삭제</button>
+          <button class="fc-apply arch-apply">적용</button>
+        </div>
+      `;
+      card.querySelector(".arch-load").addEventListener("click", () => {
+        item.vals.forEach((v, idx) => { document.getElementById("r"+(idx+1)).value = v; });
+        document.getElementById("recipe-name-input").value = item.title;
+        document.getElementById("recipe-note-input").value = item.note;
+        currentRecipe = item.title;
+        renderBlend();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      card.querySelector(".arch-apply").addEventListener("click", () => {
+        const r = getActiveRoom();
+        r.recipe = item.title;
+        r.on = true;
+        saveRooms();
+        renderHero();
+        const t = document.getElementById("blend-toast");
+        t.textContent = `${r.name}에 "${item.title}" 적용 완료!`;
+        setTimeout(() => t.textContent = "", 2400);
+      });
+      card.querySelector(".arch-share").addEventListener("click", () => {
+        const r = getActiveRoom();
+        feed.unshift({
+          id: "u_" + Date.now(), kind: "user",
+          author: "나 (아카이브)", badge: `${r.name} · ${r.model}`,
+          title: item.title, desc: item.note, tags: [r.name, "아카이브"],
+          vals: [...item.vals], likes: 1, liked: true, saved: true
+        });
+        saveFeed();
+        renderFeed();
+        const t = document.getElementById("blend-toast");
+        t.textContent = `"${item.title}" 홈 탭 향 탐방에 공유했어요!`;
+        setTimeout(() => t.textContent = "", 2400);
+      });
+      card.querySelector(".arch-del").addEventListener("click", () => {
+        archive = archive.filter(a => a.id !== item.id);
+        saveArchive();
+        renderArchive();
+      });
+      wrap.appendChild(card);
+    });
+  }
+  document.getElementById("save-archive-btn").addEventListener("click", () => {
+    const title = (document.getElementById("recipe-name-input").value || "").trim() || currentRecipe;
+    const note = (document.getElementById("recipe-note-input").value || "").trim() || "나만의 공간 무드 레시피";
+    const now = new Date();
+    const date = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,"0")}.${String(now.getDate()).padStart(2,"0")}`;
+    archive.unshift({ id: "a_" + Date.now(), title, note, vals: getNormBlend(), date });
+    saveArchive();
+    renderArchive();
+    document.getElementById("recipe-name-input").value = "";
+    document.getElementById("recipe-note-input").value = "";
+    const t = document.getElementById("blend-toast");
+    t.textContent = `"${title}" 나의 아카이브에 저장했어요!`;
+    setTimeout(() => t.textContent = "", 2400);
+  });
+  renderBlend();
+  renderArchive();
+
+  // 3. StyleHint-style Scent Discovery Feed
+  const defaultFeed = [
+    {
+      id: "f1", kind: "ido", author: "IDO SCENT 공식 픽", badge: "이도 추천 · 항아리1",
+      title: "비 오는 날 성수동 쇼룸",
+      desc: "젖은 우드와 은은한 연기 향이 겹쳐서, 비 오는 저녁 조명만 켜 두면 마음이 차분하게 가라앉아요.",
+      tags: ["비 오는 날", "거실", "우디", "쇼룸"],
+      vals: [30, 40, 20, 10], likes: 128, liked: false, saved: true
+    },
+    {
+      id: "f2", kind: "user", author: "@hannam_home", badge: "유저 픽 · 달항아리",
+      title: "일요일 오전 호텔 침구 무드",
+      desc: "창문 열고 환기한 뒤 틀어 두면 방금 세탁한 고급 린넨처럼 맑고 포근해요. 손님 올 때 반응 최고!",
+      tags: ["호텔", "침실", "머스크", "손님"],
+      vals: [45, 10, 45, 0], likes: 94, liked: false, saved: false
+    },
+    {
+      id: "f3", kind: "user", author: "@drive_min", badge: "유저 픽 · 차량 컬럼",
+      title: "퇴근길 머리 식히는 숲길 드라이브",
+      desc: "차 안에 답답한 인공 방향제 대신 편백·우디 위주로 잡았더니 장거리 운전이 훨씬 편해졌어요.",
+      tags: ["차량", "드라이브", "우디", "시더"],
+      vals: [35, 50, 15, 0], likes: 67, liked: false, saved: false
+    },
+    {
+      id: "f4", kind: "ido", author: "IDO SCENT 공식 픽", badge: "이도 추천 · 항아리1",
+      title: "겨울 밤 벽난로와 독서",
+      desc: "머스크는 낮추고 파이어플레이스를 살렸어요. 추운 저녁 차 한 잔과 함께 틀기 딱 좋은 잔향이에요.",
+      tags: ["겨울", "거실", "스모키", "독서", "휴식"],
+      vals: [15, 20, 15, 50], likes: 152, liked: false, saved: true
+    }
+  ];
+  let feed = defaultFeed;
+  try {
+    const savedFeed = localStorage.getItem("proto_feed_v2");
+    if (savedFeed) feed = JSON.parse(savedFeed);
+  } catch (e) {}
+  let feedFilter = "all";
+  let feedQuery = "";
+
+  function saveFeed() {
+    localStorage.setItem("proto_feed_v2", JSON.stringify(feed));
+  }
+  function renderFeed() {
+    const leader = [...feed].sort((a,b) => b.likes - a.likes)[0];
+    const leaderBox = document.getElementById("weekly-leader");
+    if (leaderBox && leader) {
+      leaderBox.innerHTML = `<strong>현재 1위</strong> · "${leader.title}" (${leader.author}) · ♥ ${leader.likes}표`;
+    }
+    const list = document.getElementById("feed-list");
+    list.innerHTML = "";
+    const q = feedQuery.trim().toLowerCase();
+    const filtered = feed.filter(item => {
+      if (feedFilter === "best" && !item.saved) return false;
+      if (feedFilter === "ido" && item.kind !== "ido") return false;
+      if (feedFilter === "user" && item.kind !== "user") return false;
+      if (q) {
+        const hay = `${item.title} ${item.desc} ${item.author} ${item.badge} ${item.tags.join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="empty-state">조건에 맞는 조합이 아직 없어요.<br>다른 단어로 찾거나 내 조합을 직접 올려 보세요!</div>`;
+      return;
+    }
+    filtered.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "feed-card";
+      const [u1, u2, u3, u4] = item.vals;
+      card.innerHTML = `
+        <div class="fc-head">
+          <span class="fc-author">${item.author}</span>
+          <span class="fc-badge">${item.badge}</span>
+        </div>
+        <div class="fc-title">${item.title}</div>
+        <div class="fc-desc">${item.desc}</div>
+        <div class="mini-blend-bar">
+          <div style="width:${u1}%; background:var(--s1);"></div>
+          <div style="width:${u2}%; background:var(--s2);"></div>
+          <div style="width:${u3}%; background:var(--s3);"></div>
+          <div style="width:${u4}%; background:var(--s4);"></div>
+        </div>
+        <div class="fc-ratio">우드 ${u1} · 시더 ${u2} · 머스크 ${u3} · 스모키 ${u4}</div>
+        <div class="fc-actions">
+          <button class="fc-act like-btn ${item.liked ? "liked" : ""}">${item.liked ? "♥" : "♡"} ${item.likes}</button>
+          <button class="fc-act save-btn ${item.saved ? "saved" : ""}">${item.saved ? "★ 베스트 저장됨" : "☆ 베스트 담기"}</button>
+          <button class="fc-apply">적용</button>
+        </div>
+      `;
+      card.querySelector(".like-btn").addEventListener("click", () => {
+        item.liked = !item.liked;
+        item.likes += item.liked ? 1 : -1;
+        saveFeed();
+        renderFeed();
+      });
+      card.querySelector(".save-btn").addEventListener("click", () => {
+        item.saved = !item.saved;
+        saveFeed();
+        renderFeed();
+      });
+      card.querySelector(".fc-apply").addEventListener("click", () => {
+        const r = getActiveRoom();
+        r.recipe = item.title;
+        r.on = true;
+        saveRooms();
+        item.vals.forEach((v, idx) => { document.getElementById("r"+(idx+1)).value = v; });
+        renderBlend();
+        renderHero();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        flashHero(`${r.name}에 "${item.title}" 적용했어요!`);
+      });
+      list.appendChild(card);
+    });
+  }
+
+  document.getElementById("feed-search").addEventListener("input", (e) => {
+    feedQuery = e.target.value;
+    renderFeed();
+  });
+  document.querySelectorAll("#feed-filters .f-tab").forEach(tab => tab.addEventListener("click", () => {
+    document.querySelectorAll("#feed-filters .f-tab").forEach(x => x.classList.remove("active"));
+    tab.classList.add("active");
+    feedFilter = tab.dataset.filter;
+    renderFeed();
+  }));
+  document.getElementById("open-post-sheet").addEventListener("click", () => {
+    const pcts = getNormBlend();
+    document.getElementById("post-ratio-preview").textContent =
+      `현재 비율 · 우드 ${pcts[0]} / 시더 ${pcts[1]} / 머스크 ${pcts[2]} / 스모키 ${pcts[3]}`;
+    document.getElementById("post-sheet").classList.toggle("open");
+  });
+  document.getElementById("close-post-sheet").addEventListener("click", () => {
+    document.getElementById("post-sheet").classList.remove("open");
+  });
+  document.getElementById("submit-post").addEventListener("click", () => {
+    const title = (document.getElementById("post-title").value || "").trim() || "오늘 우리 집 향";
+    const desc = (document.getElementById("post-desc").value || "").trim() || "은은하게 틀어 두니 공간 분위기가 확 바뀌었어요.";
+    const tags = (document.getElementById("post-tags").value || "").split(",").map(s => s.trim()).filter(Boolean);
+    const r = getActiveRoom();
+    feed.unshift({
+      id: "u_" + Date.now(),
+      kind: "user",
+      author: "나 (업로드)",
+      badge: `${r.name} · ${r.model}`,
+      title, desc, tags,
+      vals: getNormBlend(),
+      likes: 1, liked: true, saved: true
+    });
+    document.getElementById("post-title").value = "";
+    document.getElementById("post-desc").value = "";
+    document.getElementById("post-tags").value = "";
+    document.getElementById("post-sheet").classList.remove("open");
+    saveFeed();
+    renderFeed();
+    addPoints(300, `조합 업로드 ("${title}")`);
+    flashHero("업로드 완료! 콘테스트 참여 +300 P 적립됐어요");
+  });
+
+  // Switches saved in localStorage
+  document.querySelectorAll("input[data-sw]").forEach(sw => {
+    const k = "proto_" + sw.dataset.sw;
+    const saved = localStorage.getItem(k);
+    if (saved !== null) sw.checked = saved === "1";
+    sw.addEventListener("change", () => localStorage.setItem(k, sw.checked ? "1" : "0"));
+  });
+
+  // Shop cart (낱개 6,900원 · 3개 이상 무료배송 · 4개 이상 전량 10% 할인 개당 6,200원 · 포인트 최대 30% 사용)
+  const cart = { p1: 0, p2: 0, p3: 0, p4: 1 };
+  const subToggle = document.getElementById("sub-toggle");
+  const usePointToggle = document.getElementById("use-point-toggle");
+  function renderCart() {
+    let qty = 0;
+    Object.keys(cart).forEach(k => {
+      qty += cart[k];
+      document.getElementById("q-" + k).textContent = cart[k];
+    });
+    const unitPrice = qty >= 4 ? 6200 : 6900;
+    const subtotal = qty * 6900;
+    const afterDisc = qty * unitPrice;
+    const discAmt = subtotal - afterDisc;
+    const maxPointUse = Math.floor((afterDisc * 0.3) / 10) * 10;
+    const pointUsed = (usePointToggle.checked && qty > 0) ? Math.min(points, maxPointUse) : 0;
+    const free = subToggle.checked || qty >= 3 || qty === 0;
+    const ship = qty === 0 ? 0 : (free ? 0 : 3000);
+    const total = Math.max(0, afterDisc - pointUsed + ship);
+    const parts = [];
+    if (discAmt > 0) parts.push(`4+할인 -${discAmt.toLocaleString()}원`);
+    if (pointUsed > 0) parts.push(`포인트 -${pointUsed.toLocaleString()}P`);
+    parts.push(ship === 0 ? "무료배송" : "배송비 3,000원");
+    document.getElementById("total-label").textContent =
+      qty === 0 ? "캡슐을 담아 주세요" : `총 ${qty}개 · ${parts.join(" · ")}`;
+    document.getElementById("total-amt").textContent = total.toLocaleString() + "원";
+    const pct = (subToggle.checked || qty >= 3) ? 100 : Math.min(100, Math.round((qty / 3) * 100));
+    document.getElementById("ship-fill").style.width = pct + "%";
+    if (subToggle.checked) {
+      document.getElementById("ship-msg").textContent = qty >= 4 ? "정기구독 무배 + 4개 이상 개당 6,200원!" : "정기구독 적용 · 낱개도 무료배송!";
+    } else if (qty >= 4) {
+      document.getElementById("ship-msg").textContent = `4개 이상 전량 10% 할인! (개당 6,200원 · 무료배송)`;
+    } else if (qty === 3) {
+      document.getElementById("ship-msg").textContent = "무료배송 달성! 1개만 더 담으면 전부 개당 6,200원!";
+    } else {
+      document.getElementById("ship-msg").textContent = `낱개 구매 가능 · ${3 - qty}개만 더 담으면 무료배송!`;
+    }
+  }
+  document.querySelectorAll(".qty-btn").forEach(b => b.addEventListener("click", () => {
+    const p = b.dataset.p;
+    cart[p] = Math.max(0, cart[p] + Number(b.dataset.d));
+    renderCart();
+  }));
+  subToggle.addEventListener("change", renderCart);
+  usePointToggle.addEventListener("change", renderCart);
+
+  renderRooms();
+  renderHero();
+  renderFeed();
+  renderCart();
+</script>
+</body>
+</html>

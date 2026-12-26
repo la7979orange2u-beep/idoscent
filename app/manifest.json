@@ -1,0 +1,23 @@
+{
+  "name": "IDO SCENT",
+  "short_name": "IDO SCENT",
+  "description": "나만의 공간 향을 조향하고 제어하는 IDO SCENT 스마트앱",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#1C1917",
+  "theme_color": "#1C1917",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/app/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

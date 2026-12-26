@@ -343,6 +343,113 @@
     display: block; text-align: center; text-decoration: none;
     margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--brass);
   }
+  /* Brand Maison / Editorial */
+  .maison-band {
+    margin: 0 0 28px;
+    background: var(--ink);
+    color: var(--on-accent);
+    border-radius: 22px;
+    padding: 34px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (min-width: 780px) {
+    .maison-band { padding: 48px 46px; }
+  }
+  .maison-kicker {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
+    color: #D4BA8C; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .maison-quote {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 500; line-height: 1.28; letter-spacing: -0.01em;
+    margin: 0 0 12px;
+  }
+  .maison-sub {
+    font-size: 14.5px; color: rgba(249,247,243,0.78);
+    line-height: 1.72; max-width: 680px; margin: 0 0 24px;
+  }
+  .maison-pillars {
+    display: grid; grid-template-columns: 1fr; gap: 14px;
+    border-top: 1px solid rgba(249,247,243,0.16);
+    padding-top: 22px;
+  }
+  @media (min-width: 780px) {
+    .maison-pillars { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  }
+  .pillar {
+    padding: 4px 0;
+  }
+  .pillar-num {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 12px; letter-spacing: 0.16em; color: #D4BA8C;
+    margin-bottom: 6px;
+  }
+  .pillar h3 {
+    margin: 0 0 6px; font-size: 15.5px; font-weight: 600; color: #FFFFFF;
+  }
+  .pillar p {
+    margin: 0; font-size: 13px; line-height: 1.65; color: rgba(249,247,243,0.74);
+  }
+  .maison-actions {
+    margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .btn-ivory {
+    min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0;
+    background: #F6F3EE; color: var(--ink);
+    font-size: 13.5px; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn-outline-light {
+    min-height: 44px; padding: 0 20px; border-radius: 999px;
+    border: 1px solid rgba(249,247,243,0.34); background: transparent; color: #F6F3EE;
+    font-size: 13.5px; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .brand-page-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 20px; padding: 26px 22px; margin-bottom: 16px;
+  }
+  @media (min-width: 780px) { .brand-page-card { padding: 34px 36px; } }
+  .brand-eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+    color: var(--brass); text-transform: uppercase; margin-bottom: 8px;
+  }
+  .brand-page-card h3 {
+    margin: 0 0 12px; font-size: clamp(20px, 3vw, 26px); font-weight: 700;
+    letter-spacing: -0.02em; line-height: 1.32;
+  }
+  .brand-page-card p {
+    margin: 0 0 12px; font-size: 14.5px; color: #3D3833; line-height: 1.78;
+  }
+  .brand-page-card p:last-child { margin-bottom: 0; }
+  .ido-lines {
+    display: grid; gap: 10px; margin-top: 16px;
+    padding: 18px 20px; border-radius: 14px; background: var(--ground);
+    border-left: 3px solid var(--brass);
+  }
+  .ido-line {
+    font-size: 14.5px; color: var(--ink); line-height: 1.5;
+  }
+  .ido-line strong {
+    font-family: "Bodoni Moda", Georgia, serif;
+    letter-spacing: 0.08em; color: var(--brass); margin-left: 6px;
+  }
+  .pride-banner {
+    background: var(--ink); color: var(--on-accent);
+    border-radius: 20px; padding: 32px 24px; text-align: center;
+  }
+  @media (min-width: 780px) { .pride-banner { padding: 44px 48px; } }
+  .pride-banner blockquote {
+    margin: 0 auto 14px; max-width: 680px;
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(19px, 3vw, 26px); line-height: 1.5; font-weight: 500;
+  }
+  .pride-banner p {
+    margin: 0 auto; max-width: 580px;
+    font-size: 13.5px; color: rgba(249,247,243,0.74); line-height: 1.7;
+  }
 </style>
 </head>
 <body>
@@ -358,6 +465,7 @@
   </div>
   <nav class="nav-strip" aria-label="메뉴">
     <button class="nav-pill active" data-tab="gallery" type="button">갤러리 · 향 탐방</button>
+    <button class="nav-pill" data-tab="brand" type="button">브랜드 철학</button>
     <button class="nav-pill" data-tab="objects" type="button">오브제 3종</button>
     <button class="nav-pill" data-tab="capsules" type="button">캡슐 샵</button>
     <button class="nav-pill" data-tab="contest" type="button">주간 콘테스트</button>
@@ -368,16 +476,16 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-copy">
-      <div class="hero-kicker">2027 Pre-launch Exhibition · 향기의 오늘의집</div>
-      <h1 class="hero-title">공간을 조각하는<br>향 오브제 갤러리</h1>
+      <div class="hero-kicker">AI Smart Fragrance Objet · I DO, I SCENT</div>
+      <h1 class="hero-title">나는 나만의 공기를<br>스스로 디자인한다.</h1>
       <p class="hero-desc">
-        이도센트 유저들이 직접 꾸민 진짜 공간 무드와 4캡슐 향 비율을
-        웹에서도 한눈에 감상하고 바로 담아 보세요.
-        내 기기 제어·스케줄·아카이브는 앱에서만 비공개로 안전하게 지킵니다.
+        26년 글로벌 럭셔리 리테일의 안목 위에 AI 스마트 향 레이어링을 더했습니다.
+        단순히 향을 두는 디퓨저가 아닌, 당신의 공간과 취향, 삶의 품격을 조율하는
+        하이엔드 스마트 향 오브제 — <strong>IDO SCENT</strong>.
       </p>
       <div class="hero-actions">
-        <button class="btn-primary" type="button" data-go="objects">오브제 3종 보기</button>
-        <button class="btn-ghost" type="button" data-go="capsules">캡슐 6,900원 담기</button>
+        <a class="btn-primary" href="app/" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">AI 스마트앱 체험하기</a>
+        <button class="btn-ghost" type="button" data-go="brand">IDO = I DO 철학 보기</button>
       </div>
     </div>
     <div class="hero-visual">
@@ -385,6 +493,119 @@
       <div class="hero-side">
         <img src="final-moon-jar.jpg" alt="달항아리 에디션">
         <img src="final-car-column.jpg" alt="테이퍼드 컬럼 차량용">
+      </div>
+    </div>
+  </section>
+
+  <!-- MAISON MANIFESTO BAND (visible on landing) -->
+  <section class="maison-band">
+    <div class="maison-kicker">The Distinction · Not Just a Diffuser</div>
+    <h2 class="maison-quote">“IDO” — I DO.<br>당신의 공간에 격을 부여하는 조용한 선언.</h2>
+    <p class="maison-sub">
+      향이 공간을 채우는 소모품에 머무르던 시대는 끝났습니다.
+      IDO SCENT는 시간·날씨·기분에 맞춰 손끝으로 조율되는 <strong>AI 스마트 향 경험</strong>과
+      자연석·원목의 <strong>건축적 물성</strong>을 결합해,
+      이 오브제를 둔다는 것 자체가 당신의 안목과 품격을 증명하는 새로운 기준이 됩니다.
+    </p>
+    <div class="maison-pillars">
+      <div class="pillar">
+        <div class="pillar-num">01 · AI INTELLIGENCE</div>
+        <h3>AI 맞춤 향 레이어링 & 제어</h3>
+        <p>날씨·시간·공간의 무드에 맞춰 발향 강도와 향의 결을 스마트앱으로 섬세하게 조율합니다.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02 · ARCHITECTURAL CRAFT</div>
+        <h3>자연석과 원목의 하이엔드 물성</h3>
+        <p>흔한 플라스틱이 아닌, 가로층이 살아 있는 트래버틴과 오픈포어 원목의 깊이를 오브제에 담았습니다.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03 · PRIVATE ATELIER</div>
+        <h3>나도 조향사 · 나의 랩실</h3>
+        <p>오직 당신만의 애착 향 조합을 기록하고 아카이빙하며, 취향 있는 이들의 영감과 연결됩니다.</p>
+      </div>
+    </div>
+    <div class="maison-actions">
+      <a class="btn-ivory" href="app/">스마트앱 미리 경험하기 →</a>
+      <button class="btn-outline-light" type="button" data-go="brand">브랜드 스토리 전문 읽기</button>
+    </div>
+  </section>
+
+  <!-- TAB: BRAND STORY & PHILOSOPHY -->
+  <section id="tab-brand" class="hidden">
+    <div class="brand-page-card">
+      <div class="brand-eyebrow">Brand Identity · IDO (怡都 · I DO)</div>
+      <h3>이름 ‘이도(IDO)’에 담긴 표면의 선언, 그리고 내면의 정신.</h3>
+      <p>
+        정해진 향을 수동적으로 받아들이는 대신, 내가 머무는 공간의 공기와 분위기를 스스로 선택하고 조율하는 태도.
+        <strong>IDO SCENT</strong>는 이름의 겉과 속에 두 겹의 철학을 품고 있습니다.
+      </p>
+      <div class="ido-lines">
+        <div class="ido-line">
+          <span style="color:var(--brass);font-weight:700;font-size:12px;letter-spacing:0.12em;">표면적 의미 · SURFACE</span><br>
+          <strong>I DO</strong> — “나는 한다.” 유행을 따르는 대신 나만의 공기와 결을 스스로 선택하고 선언하는 주체적인 태도.
+          그리고 기쁨이 머무는 아름다운 공간, <strong>怡都(이도)</strong>를 향기로 짓겠다는 약속입니다.
+        </div>
+        <div class="ido-line">
+          <span style="color:var(--brass);font-weight:700;font-size:12px;letter-spacing:0.12em;">내면적 의미 · INNER SPIRIT</span><br>
+          세종의 본명 <strong>이도(李祹)</strong>가 누구나 자신의 생각을 읽고 쓸 수 있는 언어를 열었듯,
+          소수 전문가의 영역이던 조향을 <strong>누구나 자신만의 향기 언어로 쓰고 간직하는 일상</strong>으로 확장합니다.
+          동시에 “오늘의 나도 꽤 마음에 든다”고 말할 수 있는, 내면을 다정하게 돌보는 시간의 이름입니다.
+        </div>
+      </div>
+      <div class="ido-lines" style="margin-top:12px;background:var(--brass-soft);border-left-color:var(--ink);">
+        <div class="ido-line">나는 나만의 공기를 디자인한다. <strong>I DO.</strong></div>
+        <div class="ido-line">나는 유행이 아닌, 나의 결을 택한다. <strong>I DO.</strong></div>
+        <div class="ido-line">나는 오늘의 마음에 맞춰 향을 연주한다. <strong>I DO.</strong></div>
+      </div>
+    </div>
+
+    <div class="brand-page-card">
+      <div class="brand-eyebrow">Brand Heritage · 26 Years of Curation</div>
+      <h3>26년 글로벌 럭셔리 리테일의 안목, 공간 향으로 진화하다.</h3>
+      <p>
+        2000년부터 26년간 글로벌 럭셔리 브랜드의 최전선에서 고객을 만나고,
+        10년이 넘는 시간 동안 세계 최정상 니치 하우스의 향수 클래스와 큐레이션을 이끌어 온 디렉터의 안목이 IDO SCENT의 뿌리입니다.
+      </p>
+      <p>
+        수천 명의 고객과 향기를 나누며 깨달은 진실은 분명했습니다.
+        <strong>진짜 럭셔리는 ‘비싼 냄새’가 아니라, 그 공간에 들어섰을 때 나를 나답게 만드는 정확한 공기</strong>라는 것.
+        IDO SCENT는 그 오랜 현장의 감각을 AI 스마트 향 경험으로 정교하게 빚어낸 하이엔드 하우스입니다.
+      </p>
+    </div>
+
+    <div class="brand-page-card">
+      <div class="brand-eyebrow">The Distinction · AI Smart Fragrance Objet</div>
+      <h3>왜 일반 디퓨저와는 차원이 다른가.</h3>
+      <p>
+        <strong>1. AI 스마트 향 레이어링 & 공간별 제어</strong><br>
+        그날의 계절과 날씨, 거실과 침실의 역할, 그리고 당신의 기분에 따라 향의 강도와 결을 앱으로 즉각 조율합니다.
+        같은 공간도 아침과 밤, 평일과 주말에 전혀 다른 분위기를 입습니다.
+      </p>
+      <p>
+        <strong>2. 보이지 않는 기술, 보이는 건축</strong><br>
+        첨단 스마트 기능은 고요하게 감추고, 시선이 닿는 곳에는 베이지·딥 그레이 트래버틴과 월넛·내추럴 오크의 깊이 있는 질감만 남겼습니다.
+        가구 옆, 콘솔 위, 차 안 어디에 놓아도 공간의 밀도를 높이는 하이엔드 오브제입니다.
+      </p>
+      <p>
+        <strong>3. 나만의 애착 향 아카이브</strong><br>
+        앱의 ‘나의 랩실’에서 나만의 향 조합을 기록하고 저장합니다.
+        기분 좋은 기억이 향으로 남아, 언제든 다시 꺼내 쓸 수 있는 나만의 후각 서재가 됩니다.
+      </p>
+    </div>
+
+    <div class="pride-banner">
+      <div class="maison-kicker" style="margin-bottom:10px;">The Pride · Elevated Living</div>
+      <blockquote>
+        “IDO SCENT를 둔다는 것은 단순히 향기를 고르는 일이 아닙니다.<br>
+        당신이 머무는 삶의 격을 스스로 선택했다는 증표입니다.”
+      </blockquote>
+      <p>
+        손님을 맞이하는 거실의 첫인상, 하루의 끝을 감싸는 침실의 여운,
+        나만의 드라이브를 완성하는 공기까지. 모든 순간이 당신의 품격으로 기억됩니다.
+      </p>
+      <div class="maison-actions" style="justify-content:center;">
+        <a class="btn-ivory" href="app/">AI 스마트앱 체험하기</a>
+        <button class="btn-outline-light" type="button" data-go="objects">시그니처 오브제 3종 보기</button>
       </div>
     </div>
   </section>
@@ -809,7 +1030,7 @@ function renderCart() {
 
 function switchTab(tab) {
   document.querySelectorAll('.nav-pill').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  ['gallery','objects','capsules','contest'].forEach(id => {
+  ['gallery','brand','objects','capsules','contest'].forEach(id => {
     document.getElementById('tab-' + id).classList.toggle('hidden', id !== tab);
   });
   window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -140,9 +140,9 @@
     background: var(--stone); min-height: 260px;
   }
   .hero-visual img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
+    width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block;
   }
-  .hero-side { display: grid; grid-template-rows: 1fr 1fr; gap: 2px; }
+  .hero-side { display: grid; grid-template-rows: 1fr 1fr; gap: 2px; min-height: 0; overflow: hidden; }
 
   /* Sync notice */
   .sync-bar {
@@ -499,7 +499,7 @@
       <img src="final-home-slim-jar.jpg" alt="항아리1 홈 시그니처">
       <div class="hero-side">
         <img src="final-moon-jar.jpg" alt="달항아리 에디션">
-        <img src="final-car-column.jpg" alt="테이퍼드 컬럼 차량용">
+        <img src="final-car-column.jpg?v=2" alt="테이퍼드 컬럼 차량용">
       </div>
     </div>
   </section>

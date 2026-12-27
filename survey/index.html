@@ -493,7 +493,7 @@
     <div class="hero-meta">
       <span class="meta-pill"><i aria-hidden="true"></i>총 8문항</span>
       <span class="meta-pill"><i aria-hidden="true"></i>약 2분</span>
-      <span class="meta-pill"><i aria-hidden="true"></i>응답은 기기 안에서만</span>
+      <span class="meta-pill"><i aria-hidden="true"></i>제출 즉시 자동 저장</span>
     </div>
     <a class="hero-start" href="#q1">리서치 시작하기 <span aria-hidden="true">↓</span></a>
   </section>
@@ -728,28 +728,28 @@
     </div>
     <div class="field">
       <label class="field-label" for="t-q8_name"><span>이름 또는 호칭</span><span class="count">선택</span></label>
-      <input class="text-input" id="t-q8_name" data-text="q8_name" type="text" maxlength="20" placeholder="예: 미영, 김 선생님, 카톡 닉네임" autocomplete="off">
+      <input class="text-input" id="t-q8_name" data-text="q8_name" type="text" maxlength="20" placeholder="예: 미영, 김 선생님, 닉네임" autocomplete="off">
     </div>
   </section>
 
   <!-- SUBMIT -->
   <section class="submit-area" id="submitArea">
     <p class="submit-status" id="submitStatus" role="status" aria-live="polite"></p>
-    <button class="btn-submit" id="submitBtn" type="button">응답 완료 · 결과 생성하기</button>
-    <p class="fineprint">응답은 외부 서버로 전송되지 않고 이 기기에서만 정리됩니다. 결과 카드를 복사해 카카오톡으로 보내 주시면 리서치에 반영됩니다.</p>
+    <button class="btn-submit" id="submitBtn" type="button">응답 제출하기</button>
+    <p class="fineprint">제출하신 응답은 IDO SCENT 리서치 집계 시트에 자동으로 저장됩니다. 소중한 의견은 신제품 기획에만 참고합니다.</p>
   </section>
 
   <!-- RESULT -->
   <section class="result-card hidden" id="resultCard" tabindex="-1" aria-labelledby="resultTitle">
     <div class="result-band">
-      <div class="result-kicker">RESULT · READY TO SEND</div>
-      <h2 class="result-title" id="resultTitle">응답이 정리됐어요.</h2>
-      <p class="result-desc">아래 내용을 복사해 카카오톡으로 보내 주세요.</p>
+      <div class="result-kicker" id="resultKicker">RESULT · SAVED</div>
+      <h2 class="result-title" id="resultTitle">응답이 자동으로 저장되었습니다. 참여해 주셔서 감사합니다.</h2>
+      <p class="result-desc" id="resultDesc">남겨 주신 응답은 아래와 같이 정리되었습니다.</p>
     </div>
     <div class="result-body">
       <pre class="result-pre" id="resultText" aria-label="응답 요약"></pre>
       <div class="result-actions">
-        <button class="btn-copy" id="copyBtn" type="button">결과 복사하기 (카톡에 붙여넣기)</button>
+        <button class="btn-copy" id="copyBtn" type="button">요약 복사하기 (선택)</button>
         <div class="result-sub">
           <button class="btn-ghost" id="editBtn" type="button">다시 수정하기</button>
           <a class="btn-link" href="https://idoscent.com/"><span>IDO SCENT 자사몰 구경하기 →</span></a>
@@ -772,6 +772,10 @@
   'use strict';
 
   var STORAGE_KEY = 'idoscent_survey_v1';
+  var BACKUP_KEY = 'idoscent_survey_backup_v1';
+  const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyD_Nxh1tIs5McJ5iDrQwSkd6s8MIN6fczQCd80Xk2QNYS4wJ1sQ0nHcdx8S6YCxRtc/exec';
+  var SUBMIT_LABEL = '응답 제출하기';
+  var SEND_LABEL = '제출 중...';
 
   function defaultAnswers() {
     return {
@@ -813,6 +817,9 @@
     status: $('#submitStatus'),
     resultCard: $('#resultCard'),
     resultText: $('#resultText'),
+    resultKicker: $('#resultKicker'),
+    resultTitle: $('#resultTitle'),
+    resultDesc: $('#resultDesc'),
     copyBtn: $('#copyBtn'),
     editBtn: $('#editBtn'),
     toast: $('#toast')
@@ -1002,14 +1009,80 @@
     return lines.join('\n');
   }
 
-  var COPY_LABEL = '결과 복사하기 (카톡에 붙여넣기)';
+  function buildPayload() {
+    var t = answers.texts || {};
+    var q1 = (answers.q1 || []).map(function (v) {
+      return (v === '거의 안 쓴다' && (t.q1_why || '').trim()) ? v + ' (이유: ' + t.q1_why.trim() + ')' : v;
+    }).join(', ');
+    var q2 = (answers.q2 === '기타' && (t.q2_other || '').trim()) ? '기타: ' + t.q2_other.trim() : (answers.q2 || '');
+    var q5 = answers.q5 || '';
+    if (answers.q5 === '그 이상도 가능' && (t.q5_max || '').trim()) q5 += ' (최대 약 ' + t.q5_max.trim() + ')';
+    if (answers.q5 === '안 살 것 같다' && (t.q5_why || '').trim()) q5 += ' (이유: ' + t.q5_why.trim() + ')';
+    var q6_custom = (answers.q6 === '조금 비싸다') ? (t.q6_price || '').trim() : '';
+    var brands = (answers.q8_brand || []).map(function (v) {
+      return (v === '기타' && (t.q8_other || '').trim()) ? '기타: ' + t.q8_other.trim() : v;
+    }).join(', ');
+    return {
+      q1: q1,
+      q2: q2,
+      q3_model: answers.q3_model || '',
+      q3_color: answers.q3_color || '',
+      q4: answers.q4 || '',
+      q5: q5,
+      q6: answers.q6 || '',
+      q6_custom: q6_custom,
+      q7_buy: (answers.q7_buy || []).join(', '),
+      q7_sub: answers.q7_sub || '',
+      q8_brands: brands,
+      q8_comment: (t.q8_note || '').trim(),
+      name: (t.q8_name || '').trim()
+    };
+  }
+
+  function saveBackup(payload, summary) {
+    try {
+      var list = JSON.parse(localStorage.getItem(BACKUP_KEY) || '[]');
+      if (!Array.isArray(list)) list = [];
+      list.push({ submittedAt: new Date().toISOString(), payload: payload, summary: summary });
+      if (list.length > 5) list = list.slice(list.length - 5);
+      localStorage.setItem(BACKUP_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  var COPY_LABEL = '요약 복사하기 (선택)';
   var copyResetTimer = null;
   function resetCopyBtn() {
     els.copyBtn.classList.remove('copied');
     els.copyBtn.textContent = COPY_LABEL;
   }
 
+  function showResult(mode, summary) {
+    els.resultText.textContent = summary;
+    if (mode === 'sent') {
+      els.resultKicker.textContent = 'RESULT · SAVED';
+      els.resultTitle.textContent = '응답이 자동으로 저장되었습니다. 참여해 주셔서 감사합니다.';
+      els.resultDesc.textContent = '남겨 주신 응답은 아래와 같이 정리되었습니다.';
+      COPY_LABEL = '요약 복사하기 (선택)';
+      els.submitArea.classList.add('hidden');
+    } else {
+      els.resultKicker.textContent = 'RESULT · NOT SENT';
+      els.resultTitle.textContent = '자동 전송에 실패했어요.';
+      els.resultDesc.textContent = '인터넷 연결을 확인한 뒤 다시 제출해 주세요. 아래 요약 복사하기로 응답을 그대로 보내실 수도 있습니다.';
+      COPY_LABEL = '요약 복사하기';
+      els.submitArea.classList.remove('hidden');
+    }
+    els.resultCard.classList.remove('hidden');
+    resetCopyBtn();
+    requestAnimationFrame(function () {
+      els.resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { els.resultCard.focus({ preventScroll: true }); } catch (e) {}
+    });
+  }
+
+  var sending = false;
+
   els.submitBtn.addEventListener('click', function () {
+    if (sending) return;
     var missing = REQUIRED.filter(function (r) { return !r.ok(); });
     $$('.q-card').forEach(function (c) { c.classList.remove('missing'); });
     if (missing.length) {
@@ -1025,13 +1098,36 @@
     }
     els.status.textContent = '';
     validationShown = false;
-    els.resultText.textContent = buildSummary();
-    els.resultCard.classList.remove('hidden');
-    els.submitArea.classList.add('hidden');
-    resetCopyBtn();
-    requestAnimationFrame(function () {
-      els.resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      try { els.resultCard.focus({ preventScroll: true }); } catch (e) {}
+
+    var summary = buildSummary();
+    var payload = buildPayload();
+    saveBackup(payload, summary);
+
+    sending = true;
+    els.submitBtn.disabled = true;
+    els.submitBtn.textContent = SEND_LABEL;
+
+    function finish(mode) {
+      sending = false;
+      els.submitBtn.disabled = false;
+      els.submitBtn.textContent = SUBMIT_LABEL;
+      if (mode === 'sent') {
+        els.status.textContent = '';
+      } else {
+        els.status.textContent = '전송에 실패했어요. 인터넷 연결을 확인하고 다시 제출해 주세요.';
+      }
+      showResult(mode, summary);
+    }
+
+    fetch(SHEET_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function () {
+      finish('sent');
+    }).catch(function () {
+      finish('error');
     });
   });
 
@@ -1101,8 +1197,8 @@
     copyText(text).then(function (ok) {
       if (ok) {
         els.copyBtn.classList.add('copied');
-        els.copyBtn.textContent = '✓ 복사됐어요 — 카톡에 붙여넣기';
-        showToast('복사됐어요! 카톡방에 그대로 붙여넣기 해 주세요.', 2800);
+        els.copyBtn.textContent = '✓ 복사됐어요';
+        showToast('요약이 복사됐어요.', 2400);
         clearTimeout(copyResetTimer);
         copyResetTimer = setTimeout(resetCopyBtn, 2800);
       } else {

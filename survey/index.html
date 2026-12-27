@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IDO SCENT · 공간 향 오브제 리서치</title>
+<meta name="description" content="나를 닮은 공기 — 2분 설문에 참여해 주세요.">
+<link rel="canonical" href="https://idoscent.com/survey/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IDO SCENT">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="IDO SCENT · 공간 향 오브제 리서치">
+<meta property="og:description" content="나를 닮은 공기 — 2분 설문에 참여해 주세요.">
+<meta property="og:image" content="https://idoscent.com/final-home-slim-jar.jpg">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:url" content="https://idoscent.com/survey/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IDO SCENT · 공간 향 오브제 리서치">
+<meta name="twitter:description" content="나를 닮은 공기 — 2분 설문에 참여해 주세요.">
+<meta name="twitter:image" content="https://idoscent.com/final-home-slim-jar.jpg">
+<meta name="theme-color" content="#F6F3EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --ground: #F6F3EE;
+    --surface: #FFFFFF;
+    --stone: #EAE3D8;
+    --line: #E6DDD2;
+    --line-soft: rgba(46, 35, 28, 0.08);
+    --ink: #2E231C;
+    --muted: #6E6259;
+    --accent: #543D2F;
+    --accent-soft: #F1E8DE;
+    --on-accent: #FAF6F0;
+    --brass: #A68653;
+    --ok: #2D5A43;
+    --danger: #A24B32;
+    --radius: 20px;
+    --shadow: 0 1px 2px rgba(46, 35, 28, 0.04), 0 10px 26px rgba(46, 35, 28, 0.045);
+    --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    --serif: "Cinzel", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; padding: 0;
+    background-color: var(--ground);
+    background-image:
+      radial-gradient(820px 420px at 100% 0%, rgba(166, 134, 83, 0.10), transparent 70%),
+      radial-gradient(640px 380px at 0% 10%, rgba(84, 61, 47, 0.05), transparent 70%);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px; line-height: 1.5;
+    word-break: keep-all; overflow-wrap: break-word;
+    overflow-x: hidden;
+  }
+  a, button, input, textarea { font: inherit; color: inherit; }
+  button { text-align: left; }
+  .hidden { display: none !important; }
+  .cinzel { font-family: var(--serif); }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(246, 243, 238, 0.90);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .topbar-inner {
+    max-width: 680px; margin: 0 auto;
+    padding: 11px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 40px; }
+  .brand-mark {
+    font-family: var(--serif); font-size: 18px; font-weight: 500;
+    letter-spacing: 0.2em; color: var(--accent); white-space: nowrap;
+  }
+  .brand-badge {
+    font-family: var(--serif); font-size: 9px; font-weight: 500; letter-spacing: 0.14em;
+    color: var(--muted); background: var(--stone);
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .top-right { display: flex; align-items: center; gap: 8px; }
+  .counter {
+    font-family: var(--serif); font-size: 12px; letter-spacing: 0.08em;
+    color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .counter b { color: var(--accent); font-weight: 600; }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 3px;
+    min-height: 40px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: var(--muted);
+    font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  }
+  .progress-track { height: 2px; background: rgba(46, 35, 28, 0.06); }
+  .progress-fill {
+    height: 100%; width: 0%; background: var(--accent);
+    transition: width 0.45s cubic-bezier(0.22, 0.7, 0.2, 1);
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap {
+    max-width: 680px; margin: 0 auto;
+    padding: 0 20px calc(72px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 30px 2px 30px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+  .hero-kicker {
+    font-family: var(--serif); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.24em; color: var(--brass); margin-bottom: 14px;
+  }
+  .hero-title {
+    margin: 0 0 14px;
+    font-size: clamp(34px, 9.6vw, 48px); line-height: 1.14; font-weight: 700;
+    letter-spacing: -0.035em; color: var(--accent);
+  }
+  .hero-desc {
+    margin: 0 0 18px; max-width: 540px;
+    font-size: 15.5px; line-height: 1.74; color: #4A3E35;
+  }
+  .hero-desc strong { color: var(--ink); font-weight: 600; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+  .meta-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 30px; padding: 0 11px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 500;
+  }
+  .meta-pill i { width: 5px; height: 5px; border-radius: 50%; background: var(--brass); display: inline-block; }
+  .hero-start {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 0 22px;
+    border: 1px solid var(--accent); border-radius: 999px;
+    background: var(--surface); color: var(--accent);
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: background 0.18s, color 0.18s;
+  }
+  .hero-start:active { background: var(--accent); color: var(--on-accent); }
+
+  /* ---------- Question card ---------- */
+  .q-card {
+    position: relative;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px 18px 22px;
+    margin-bottom: 14px; box-shadow: var(--shadow);
+    scroll-margin-top: 82px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .q-card.missing {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(162, 75, 50, 0.12), var(--shadow);
+  }
+  .q-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .q-id { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  .q-num {
+    font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: 0.04em;
+    color: #CDBDA9; line-height: 1; transition: color 0.25s;
+  }
+  .q-card.answered .q-num { color: var(--accent); }
+  .q-en {
+    font-family: var(--serif); font-size: 10px; font-weight: 500;
+    letter-spacing: 0.2em; color: var(--muted); white-space: nowrap;
+  }
+  .q-badges { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .q-check {
+    display: none; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--accent); color: var(--on-accent);
+    place-items: center; font-size: 11px; font-weight: 700; line-height: 1;
+  }
+  .q-card.answered .q-check { display: grid; }
+  .q-type {
+    font-size: 11px; font-weight: 600; color: var(--accent);
+    background: var(--accent-soft); padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .q-type.optional { background: var(--stone); color: var(--muted); }
+  .q-title {
+    margin: 0 0 6px; font-size: 18.5px; font-weight: 700; line-height: 1.42;
+    letter-spacing: -0.02em; color: var(--ink);
+  }
+  .q-help { margin: 0 0 16px; font-size: 13px; line-height: 1.62; color: var(--muted); }
+  .req-hint { display: none; margin-top: 10px; font-size: 12.5px; font-weight: 600; color: var(--danger); }
+  .q-card.missing .req-hint { display: block; }
+
+  /* ---------- Option list ---------- */
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    width: 100%; display: flex; align-items: center; gap: 12px;
+    min-height: 54px; padding: 12px 14px;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: var(--surface); color: var(--ink);
+    font-size: 15px; line-height: 1.45; cursor: pointer;
+    transition: border-color 0.16s, background 0.16s, box-shadow 0.16s, transform 0.08s;
+  }
+  .opt:active { transform: scale(0.995); }
+  .opt-mark {
+    position: relative; flex: 0 0 auto; width: 22px; height: 22px;
+    border: 1.5px solid #CFC1B2; border-radius: 50%; background: #FFFFFF;
+    transition: background 0.16s, border-color 0.16s;
+  }
+  .opts[data-mode="multi"] .opt-mark { border-radius: 6px; }
+  .opt[aria-pressed="true"] {
+    border-color: var(--accent); background: #FAF7F2;
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .opt[aria-pressed="true"] .opt-mark { background: var(--accent); border-color: var(--accent); }
+  .opt[aria-pressed="true"] .opt-mark::after {
+    content: ""; position: absolute; left: 6.5px; top: 3px;
+    width: 5px; height: 10px;
+    border: solid #FFFFFF; border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .opts[data-mode="multi"] .opt[aria-pressed="true"] .opt-mark::after { left: 6.5px; top: 2.5px; }
+  .opt-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .opt-label { font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .opt-desc { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+  .opt[aria-pressed="true"] .opt-label { color: var(--accent); }
+
+  /* ---------- Q2 gallery ---------- */
+  .model-gallery {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin: 0 0 16px;
+  }
+  .mg-item {
+    margin: 0; overflow: hidden;
+    background: var(--ground); border: 1px solid var(--line); border-radius: 14px;
+  }
+  .mg-item img {
+    display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--stone);
+  }
+  .mg-cap { padding: 8px 4px 9px; text-align: center; }
+  .mg-cap strong { display: block; font-size: 12px; font-weight: 700; line-height: 1.3; }
+  .mg-cap span { display: block; margin-top: 2px; font-size: 10px; color: var(--muted); line-height: 1.3; }
+
+  /* ---------- Q3 pick cards ---------- */
+  .sub-q + .sub-q { margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--line); }
+  .sub-title {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 10px; font-size: 14px; font-weight: 700; color: var(--ink);
+  }
+  .sub-title small {
+    margin-left: auto; font-size: 11px; font-weight: 500; color: var(--muted);
+  }
+  .sub-tag {
+    display: grid; place-items: center; flex: 0 0 auto;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    font-family: var(--serif); font-size: 11px; font-weight: 600;
+  }
+  .pick-grid { display: grid; gap: 8px; }
+  .pick-models { grid-template-columns: repeat(3, 1fr); }
+  .pick-colors { grid-template-columns: repeat(2, 1fr); }
+  .pick-card {
+    position: relative; display: flex; flex-direction: column; padding: 0;
+    border: 1.5px solid var(--line); border-radius: 14px;
+    background: var(--surface); overflow: hidden; cursor: pointer; text-align: center;
+    transition: border-color 0.16s, box-shadow 0.16s, transform 0.08s;
+  }
+  .pick-card:active { transform: scale(0.985); }
+  .pick-img { display: block; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: var(--stone); }
+  .pick-models .pick-img { aspect-ratio: 3 / 4; }
+  .pick-img img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.22, 0.7, 0.2, 1);
+  }
+  .pick-card[aria-pressed="true"] {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(84, 61, 47, 0.14);
+  }
+  .pick-card[aria-pressed="true"] .pick-img img { transform: scale(1.04); }
+  .pick-name {
+    padding: 9px 5px 10px; font-size: 12.5px; font-weight: 600; line-height: 1.35; color: var(--ink);
+  }
+  .pick-name small { display: block; margin-top: 1px; font-size: 10px; font-weight: 500; color: var(--muted); }
+  .pick-card[aria-pressed="true"] .pick-name { color: var(--accent); }
+  .pick-check {
+    position: absolute; top: 7px; right: 7px;
+    display: grid; place-items: center; width: 24px; height: 24px;
+    border-radius: 50%; background: var(--accent); color: var(--on-accent);
+    font-size: 12px; font-weight: 700; line-height: 1;
+    opacity: 0; transform: scale(0.7);
+    transition: opacity 0.18s, transform 0.18s;
+  }
+  .pick-card[aria-pressed="true"] .pick-check { opacity: 1; transform: scale(1); }
+
+  /* ---------- Chips ---------- */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 16px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: var(--ink);
+    font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    transition: background 0.16s, border-color 0.16s, color 0.16s, box-shadow 0.16s;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--accent); border-color: var(--accent); color: var(--on-accent);
+    box-shadow: 0 4px 12px rgba(84, 61, 47, 0.2);
+  }
+
+  /* ---------- Conditional inputs & fields ---------- */
+  .cond { margin-top: 12px; animation: fadeIn 0.22s ease; }
+  .cond-label { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.5; }
+  .field { margin-top: 16px; }
+  .field-label {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    margin-bottom: 7px; font-size: 13.5px; font-weight: 600; color: var(--ink);
+  }
+  .field-label .count { font-size: 11.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .text-input, .text-area {
+    display: block; width: 100%; min-height: 48px; padding: 12px 14px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--ground); color: var(--ink); font-size: 15px; line-height: 1.5;
+    outline: none; transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
+  }
+  .text-area { min-height: 84px; resize: vertical; line-height: 1.6; }
+  .text-input:focus, .text-area:focus {
+    border-color: var(--accent); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(84, 61, 47, 0.10);
+  }
+  .text-input::placeholder, .text-area::placeholder { color: #A99C8F; }
+
+  /* ---------- Submit ---------- */
+  .submit-area { margin-top: 26px; padding: 0 2px; text-align: center; }
+  .submit-status { margin: 0 0 12px; min-height: 20px; font-size: 13px; font-weight: 600; color: var(--danger); line-height: 1.55; }
+  .submit-status:empty { display: none; }
+  .btn-submit {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 58px; padding: 0 20px; border: 0; border-radius: 999px;
+    background: var(--accent); color: var(--on-accent);
+    font-size: 16px; font-weight: 700; letter-spacing: -0.01em; cursor: pointer;
+    box-shadow: 0 10px 24px rgba(84, 61, 47, 0.22);
+    transition: transform 0.1s, background 0.2s, box-shadow 0.2s;
+  }
+  .btn-submit:active { transform: translateY(1px) scale(0.995); background: #463225; }
+  .fineprint { margin: 12px auto 0; max-width: 460px; font-size: 12px; line-height: 1.68; color: var(--muted); }
+
+  /* ---------- Result ---------- */
+  .result-card {
+    margin-top: 26px; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+    box-shadow: var(--shadow); scroll-margin-top: 82px;
+    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    outline: none;
+  }
+  .result-band {
+    position: relative; overflow: hidden;
+    padding: 22px 22px 20px; background: var(--accent); color: var(--on-accent);
+  }
+  .result-band::after {
+    content: "I DO."; position: absolute; right: -2px; bottom: -18px;
+    font-family: var(--serif); font-size: 66px; font-weight: 600; letter-spacing: 0.08em;
+    color: rgba(250, 246, 240, 0.08); pointer-events: none; white-space: nowrap;
+  }
+  .result-kicker {
+    margin-bottom: 8px; font-family: var(--serif); font-size: 10.5px;
+    letter-spacing: 0.22em; color: #DCC4A2;
+  }
+  .result-title { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; }
+  .result-desc { margin: 0; font-size: 13px; line-height: 1.6; opacity: 0.86; }
+  .result-body { padding: 18px 18px 20px; }
+  .result-pre {
+    margin: 0; padding: 17px 15px;
+    background: #FAF8F4; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    font-family: var(--sans); font-size: 13.5px; line-height: 1.74; color: var(--ink);
+    white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
+    -webkit-user-select: text; user-select: text;
+  }
+  .result-actions { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .btn-copy {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 56px; padding: 0 18px; border: 0; border-radius: 999px;
+    background: var(--accent); color: var(--on-accent);
+    font-size: 15.5px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(84, 61, 47, 0.18);
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-copy:active { transform: translateY(1px); background: #463225; }
+  .btn-copy.copied { background: var(--ok); }
+  .result-sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 2px; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 18px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: var(--ink);
+    font-size: 13.5px; font-weight: 600; cursor: pointer;
+  }
+  .btn-ghost:active { background: var(--ground); }
+  .btn-link {
+    display: inline-flex; align-items: center; min-height: 48px;
+    font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: none;
+    border-bottom: 0;
+  }
+  .btn-link span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(84, 61, 47, 0.35); }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 80;
+    width: max-content; max-width: calc(100vw - 32px);
+    transform: translate(-50%, 12px);
+    padding: 12px 18px; border-radius: 16px;
+    background: var(--ink); color: #FFFFFF;
+    font-size: 13.5px; font-weight: 600; line-height: 1.5; text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Footer ---------- */
+  .footer { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); text-align: center; }
+  .footer-mark {
+    margin-bottom: 8px; font-family: var(--serif); font-size: 12px; font-weight: 500;
+    letter-spacing: 0.24em; color: var(--accent);
+  }
+  .footer p { margin: 0 0 4px; font-size: 11.5px; line-height: 1.7; color: var(--muted); }
+  .footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (hover: hover) {
+    .opt:hover { border-color: #C9B8A4; }
+    .opt[aria-pressed="true"]:hover { border-color: var(--accent); }
+    .pick-card:hover { border-color: #C9B8A4; }
+    .pick-card[aria-pressed="true"]:hover { border-color: var(--accent); }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip[aria-pressed="true"]:hover { color: var(--on-accent); }
+    .btn-submit:hover { background: #4A3529; }
+    .btn-copy:hover { background: #4A3529; }
+    .hero-start:hover { background: var(--accent); color: var(--on-accent); }
+    .back-link:hover { border-color: #C9B8A4; }
+  }
+
+  @media (min-width: 560px) {
+    .wrap { padding-left: 24px; padding-right: 24px; }
+    .q-card { padding: 26px 26px 26px; }
+    .q-title { font-size: 20px; }
+    .pick-colors { grid-template-columns: repeat(4, 1fr); }
+    .pick-grid { gap: 10px; }
+    .model-gallery { gap: 10px; }
+    .mg-cap strong { font-size: 13px; }
+    .mg-cap span { font-size: 11px; }
+    .pick-name { font-size: 13px; }
+    .pick-name small { font-size: 11px; }
+    .opt-label { font-size: 15.5px; }
+    .result-body { padding: 22px; }
+    .result-pre { font-size: 14px; padding: 20px 18px; }
+  }
+  @media (min-width: 680px) {
+    .q-card { padding: 28px 30px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://idoscent.com/" aria-label="IDO SCENT 자사몰로 돌아가기">
+      <span class="brand-mark">IDO SCENT</span>
+      <span class="brand-badge">RESEARCH</span>
+    </a>
+    <div class="top-right">
+      <span class="counter" id="progressText" aria-label="응답 문항 수"><b>0</b> / 8</span>
+      <a class="back-link" href="https://idoscent.com/">← 자사몰</a>
+    </div>
+  </div>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressBar"></div></div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-kicker">PRE-LAUNCH RESEARCH · IDO SCENT</div>
+    <h1 class="hero-title">나를 닮은 공기.</h1>
+    <p class="hero-desc">앱으로 시간·날씨·기분에 맞춰 조율하고 내 취향을 기억하는 <strong>AI 스마트 향 오브제</strong>의 출시 전 리서치입니다. 약 2분이면 끝납니다.</p>
+    <div class="hero-meta">
+      <span class="meta-pill"><i aria-hidden="true"></i>총 8문항</span>
+      <span class="meta-pill"><i aria-hidden="true"></i>약 2분</span>
+      <span class="meta-pill"><i aria-hidden="true"></i>응답은 기기 안에서만</span>
+    </div>
+    <a class="hero-start" href="#q1">리서치 시작하기 <span aria-hidden="true">↓</span></a>
+  </section>
+
+  <!-- Q1 -->
+  <section class="q-card" id="q1">
+    <div class="q-head">
+      <div class="q-id"><span class="q-num">01</span><span class="q-en">EVERYDAY RITUAL</span></div>
+      <div class="q-badges"><span class="q-check" aria-hidden="true">✓</span><span class="q-type">중복 선택</span></div>
+    </div>
+    <h2 class="q-title" id="q1-title">평소 집·공간 향 제품을 어떻게 쓰시나요?</h2>
+    <p class="q-help">지금 쓰고 있는 제품을 모두 골라 주세요.</p>
+    <div class="opts" data-q="q1" data-mode="multi" role="group" aria-labelledby="q1-title">
+      <button type="button" class="opt" data-value="리드 디퓨저" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">리드 디퓨저</span></span></button>
+      <button type="button" class="opt" data-value="캔들(양초)" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">캔들(양초)</span></span></button>
+      <button type="button" class="opt" data-value="룸 스프레이 / 인센스" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">룸 스프레이 / 인센스</span></span></button>
+      <button type="button" class="opt" data-value="전자식(자동 분사·가습형) 디퓨저" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">전자식 디퓨저</span><span class="opt-desc">자동 분사 · 가습형</span></span></button>
+      <button type="button" class="opt" data-value="거의 안 쓴다" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">거의 안 쓴다</span></span></button>
+    </div>
+    <div class="cond hidden" data-show-q="q1" data-show-val="거의 안 쓴다">
+      <label class="cond-label" for="t-q1_why">거의 안 쓰신다면, 이유를 한 줄 적어 주세요 (선택)</label>
+      <input class="text-input" id="t-q1_why" data-text="q1_why" type="text" maxlength="80" placeholder="예: 향이 부담스러워서" autocomplete="off">
+    </div>
+    <div class="req-hint">1개 이상 골라 주세요.</div>
+  </section>
+
+  <!-- Q2 -->
+  <section class="q-card" id="q2">
+    <div class="q-head">
+      <div class="q-id"><span class="q-num">02</span><span class="q-en">FIRST IMPRESSION</span></div>
+      <div class="q-badges"><span class="q-check" aria-hidden="true">✓</span><span class="q-type">1개 선택</span></div>
+    </div>
+    <h2 class="q-title" id="q2-title">처음 봤을 때, 가장 먼저 드는 인상은?</h2>
+    <p class="q-help">세 가지 모델을 먼저 살펴보고, 가장 가까운 느낌을 골라 주세요.</p>
+    <div class="model-gallery" aria-label="IDO SCENT 오브제 3종">
+      <figure class="mg-item">
+        <img src="../final-home-slim-jar.jpg" alt="항아리1 홈 시그니처 — 베이지 대리석 질감의 둥근 항아리형 향 오브제" loading="lazy" decoding="async">
+        <figcaption class="mg-cap"><strong>항아리1</strong><span>홈 시그니처</span></figcaption>
+      </figure>
+      <figure class="mg-item">
+        <img src="../final-moon-jar.jpg" alt="달항아리 에디션 — 둥글고 넓은 달항아리형 향 오브제" loading="lazy" decoding="async">
+        <figcaption class="mg-cap"><strong>달항아리</strong><span>에디션</span></figcaption>
+      </figure>
+      <figure class="mg-item">
+        <img src="../final-car-column.jpg" alt="테이퍼드 컬럼 차량용 — 원뿔대형 컬럼 향 오브제" loading="lazy" decoding="async">
+        <figcaption class="mg-cap"><strong>테이퍼드 컬럼</strong><span>차량용</span></figcaption>
+      </figure>
+    </div>
+    <div class="opts" data-q="q2" data-mode="single" role="group" aria-labelledby="q2-title">
+      <button type="button" class="opt" data-value="내 공간에 두고 싶은 인테리어 오브제 같다" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">내 공간에 두고 싶은 인테리어 오브제 같다</span></span></button>
+      <button type="button" class="opt" data-value="선물로 받으면 기분 좋을 것 같다" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">선물로 받으면 기분 좋을 것 같다</span></span></button>
+      <button type="button" class="opt" data-value="기존 디퓨저와 비슷해 보인다" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">기존 디퓨저와 비슷해 보인다</span></span></button>
+      <button type="button" class="opt" data-value="가격만 괜찮으면 써볼 의향이 있다" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">가격만 괜찮으면 써볼 의향이 있다</span></span></button>
+      <button type="button" class="opt" data-value="기타" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">기타</span><span class="opt-desc">다른 느낌이 떠오르셨다면 직접 적어 주세요</span></span></button>
+    </div>
+    <div class="cond hidden" data-show-q="q2" data-show-val="기타">
+      <label class="cond-label" for="t-q2_other">어떤 느낌인지 직접 적어 주세요</label>
+      <input class="text-input" id="t-q2_other" data-text="q2_other" type="text" maxlength="80" placeholder="예: 조각 작품 같다" autocomplete="off">
+    </div>
+    <div class="req-hint">1개를 골라 주세요.</div>
+  </section>
+
+  <!-- Q3 -->
+  <section class="q-card" id="q3">
+    <div class="q-head">
+      <div class="q-id"><span class="q-num">03</span><span class="q-en">YOUR PICK</span></div>
+      <div class="q-badges"><span class="q-check" aria-hidden="true">✓</span><span class="q-type">모델 1 · 컬러 1</span></div>
+    </div>
+    <h2 class="q-title" id="q3-title">가장 끌리는 모델과 컬러를 1개씩 골라주세요.</h2>
+    <div class="sub-q">
+      <div class="sub-title" id="q3-model-title"><span class="sub-tag">A</span>가장 끌리는 모델<small>1개 선택</small></div>
+      <div class="pick-grid pick-models" data-q="q3_model" data-mode="single" role="group" aria-labelledby="q3-model-title">
+        <button type="button" class="pick-card" data-value="항아리1 (홈 시그니처)" aria-pressed="false">
+          <span class="pick-img"><img src="../final-home-slim-jar.jpg" alt="항아리1 홈 시그니처" loading="lazy" decoding="async"></span>
+          <span class="pick-name">항아리1<small>홈 시그니처</small></span>
+          <span class="pick-check" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="pick-card" data-value="달항아리 (에디션)" aria-pressed="false">
+          <span class="pick-img"><img src="../final-moon-jar.jpg" alt="달항아리 에디션" loading="lazy" decoding="async"></span>
+          <span class="pick-name">달항아리<small>에디션</small></span>
+          <span class="pick-check" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="pick-card" data-value="테이퍼드 컬럼 (차량용)" aria-pressed="false">
+          <span class="pick-img"><img src="../final-car-column.jpg" alt="테이퍼드 컬럼 차량용" loading="lazy" decoding="async"></span>
+          <span class="pick-name">테이퍼드 컬럼<small>차량용</small></span>
+          <span class="pick-check" aria-hidden="true">✓</span>
+        </button>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-title" id="q3-color-title"><span class="sub-tag">B</span>가장 끌리는 컬러<small>1개 선택</small></div>
+      <div class="pick-grid pick-colors" data-q="q3_color" data-mode="single" role="group" aria-labelledby="q3-color-title">
+        <button type="button" class="pick-card" data-value="베이지 트래버틴" aria-pressed="false">
+          <span class="pick-img"><img src="../tex-beige-trav.jpg" alt="베이지 트래버틴 질감" loading="lazy" decoding="async"></span>
+          <span class="pick-name">베이지 트래버틴</span>
+          <span class="pick-check" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="pick-card" data-value="딥 그레이 트래버틴" aria-pressed="false">
+          <span class="pick-img"><img src="../tex-deep-grey-trav.jpg" alt="딥 그레이 트래버틴 질감" loading="lazy" decoding="async"></span>
+          <span class="pick-name">딥 그레이 트래버틴</span>
+          <span class="pick-check" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="pick-card" data-value="월넛 우드" aria-pressed="false">
+          <span class="pick-img"><img src="../tex-walnut.jpg" alt="월넛 우드 질감" loading="lazy" decoding="async"></span>
+          <span class="pick-name">월넛 우드</span>
+          <span class="pick-check" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="pick-card" data-value="내추럴 오크" aria-pressed="false">
+          <span class="pick-img"><img src="../tex-light-oak.jpg" alt="내추럴 오크 질감" loading="lazy" decoding="async"></span>
+          <span class="pick-name">내추럴 오크</span>
+          <span class="pick-check" aria-hidden="true">✓</span>
+        </button>
+      </div>
+    </div>
+    <div class="req-hint">모델과 컬러를 1개씩 골라 주세요.</div>
+  </section>
+
+  <!-- Q4 -->
+  <section class="q-card" id="q4">
+    <div class="q-head">
+      <div class="q-id"><span class="q-num">04</span><span class="q-en">FORM &amp; OBJECT</span></div>
+      <div class="q-badges"><span class="q-check" aria-hidden="true">✓</span><span class="q-type">1개 선택</span></div>
+    </div>
+    <h2 class="q-title" id="q4-title">캡슐이 겉에 보이는 디자인과 완전히 숨겨진 디자인 중 어느 쪽이 좋으세요?</h2>
+    <p class="q-help">향 캡슐이 오브제에서 어떻게 보이면 좋을지 알려 주세요.</p>
+    <div class="opts" data-q="q4" data-mode="single" role="group" aria-labelledby="q4-title">
+      <button type="button" class="opt" data-value="완전히 숨겨진 디자인" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">완전히 숨겨진 디자인</span><span class="opt-desc">향 제품 티가 안 나는 순수 오브제가 좋다</span></span></button>
+      <button type="button" class="opt" data-value="겉에 살짝 보이는 디자인" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">겉에 살짝 보이는 디자인</span><span class="opt-desc">향이 바뀌는 재미가 직관적으로 보인다</span></span></button>
+      <button type="button" class="opt" data-value="상관없다" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">상관없다</span><span class="opt-desc">어느 쪽이든 괜찮다</span></span></button>
+    </div>
+    <div class="req-hint">1개를 골라 주세요.</div>
+  </section>
+
+  <!-- Q5 -->
+  <section class="q-card" id="q5">
+    <div class="q-head">
+      <div class="q-id"><span class="q-num">05</span><span class="q-en">OBJECT PRICE</span></div>
+      <div class="q-badges"><span class="q-check" aria-hidden="true">✓</span><span class="q-type">1개 선택</span></div>
+    </div>
+    <h2 class="q-title" id="q5-title">AI 스마트 오브제 본체가 얼마면 “살 만하다”고 느끼세요?</h2>
+    <p class="q-help">평생 곁에 두는 자연석·원목 오브제 기준입니다. 캡슐은 별도예요.</p>
+    <div class="opts" data-q="q5" data-mode="single" role="group" aria-labelledby="q5-title">
+      <button type="button" class="opt" data-value="7만 원대 이하" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">7만 원대 이하</span></span></button>
+      <button type="button" class="opt" data-value="8만 9천 원 ~ 9만 9천 원" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">8만 9천 원 ~ 9만 9천 원</span></span></button>
+      <button type="button" class="opt" data-value="10만 9천 원 ~ 12만 9천 원" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">10만 9천 원 ~ 12만 9천 원</span></span></button>
+      <button type="button" class="opt" data-value="13만 원 ~ 15만 원대" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">13만 원 ~ 15만 원대</span></span></button>
+      <button type="button" class="opt" data-value="그 이상도 가능" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">그 이상도 가능</span><span class="opt-desc">최대 얼마까지 괜찮은지 알려 주세요</span></span></button>
+      <button type="button" class="opt" data-value="안 살 것 같다" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">안 살 것 같다</span><span class="opt-desc">이유를 한 줄 적어 주세요</span></span></button>
+    </div>
+    <div class="cond hidden" data-show-q="q5" data-show-val="그 이상도 가능">
+      <label class="cond-label" for="t-q5_max">최대 약 얼마까지 괜찮으세요?</label>
+      <input class="text-input" id="t-q5_max" data-text="q5_max" type="text" maxlength="30" placeholder="예: 20만 원" autocomplete="off">
+    </div>
+    <div class="cond hidden" data-show-q="q5" data-show-val="안 살 것 같다">
+      <label class="cond-label" for="t-q5_why">안 살 것 같다면, 그 이유는? (선택)</label>
+      <input class="text-input" id="t-q5_why" data-text="q5_why" type="text" maxlength="80" placeholder="예: 가격보다 관리가 번거로울 것 같아서" autocomplete="off">
+    </div>
+    <div class="req-hint">1개를 골라 주세요.</div>
+  </section>
+
+  <!-- Q6 -->
+  <section class="q-card" id="q6">
+    <div class="q-head">
+      <div class="q-id"><span class="q-num">06</span><span class="q-en">CAPSULE PRICE</span></div>
+      <div class="q-badges"><span class="q-check" aria-hidden="true">✓</span><span class="q-type">1개 선택</span></div>
+    </div>
+    <h2 class="q-title" id="q6-title">캡슐 1개의 가격은 어떻게 느껴지세요?</h2>
+    <p class="q-help">약 1개월 사용 · 1개 6,900원, 4개 이상 구매 시 개당 6,200원 기준입니다.</p>
+    <div class="opts" data-q="q6" data-mode="single" role="group" aria-labelledby="q6-title">
+      <button type="button" class="opt" data-value="저렴하다" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">저렴하다</span><span class="opt-desc">부담 없이 여러 향을 돌려 쓸 수 있다</span></span></button>
+      <button type="button" class="opt" data-value="적당하다" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">적당하다</span><span class="opt-desc">커피 1.5잔 가격이라 납득된다</span></span></button>
+      <button type="button" class="opt" data-value="조금 비싸다" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">조금 비싸다</span><span class="opt-desc">원하는 적정가를 알려 주세요</span></span></button>
+      <button type="button" class="opt" data-value="비싸다" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">비싸다</span><span class="opt-desc">리필 없이 기존 제품을 쓸 것 같다</span></span></button>
+    </div>
+    <div class="cond hidden" data-show-q="q6" data-show-val="조금 비싸다">
+      <label class="cond-label" for="t-q6_price">원하는 적정가는 개당 얼마인가요?</label>
+      <input class="text-input" id="t-q6_price" data-text="q6_price" type="text" maxlength="30" placeholder="예: 5,000원" autocomplete="off">
+    </div>
+    <div class="req-hint">1개를 골라 주세요.</div>
+  </section>
+
+  <!-- Q7 -->
+  <section class="q-card" id="q7">
+    <div class="q-head">
+      <div class="q-id"><span class="q-num">07</span><span class="q-en">HOW TO BUY</span></div>
+      <div class="q-badges"><span class="q-check" aria-hidden="true">✓</span><span class="q-type">구매 방식 · 구독</span></div>
+    </div>
+    <h2 class="q-title" id="q7-title">실제로 쓴다면, 어떤 방식으로 살 것 같으세요?</h2>
+    <div class="sub-q">
+      <div class="sub-title" id="q7-buy-title"><span class="sub-tag">A</span>구매 방식<small>중복 선택 가능</small></div>
+      <div class="opts" data-q="q7_buy" data-mode="multi" role="group" aria-labelledby="q7-buy-title">
+        <button type="button" class="opt" data-value="시향 키트 먼저" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">시향 키트 먼저</span><span class="opt-desc">작은 시향 키트(1~2만 원대)를 먼저 써 보고 본체 구매</span></span></button>
+        <button type="button" class="opt" data-value="본체 + 캡슐 4개 바로 구매" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">본체 + 캡슐 4개 바로 구매</span><span class="opt-desc">본체와 캡슐 4개 세트를 한 번에 구매</span></span></button>
+        <button type="button" class="opt" data-value="선물용으로 구매" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">선물용으로 구매</span><span class="opt-desc">집들이 · 신혼 · VIP 선물용</span></span></button>
+      </div>
+    </div>
+    <div class="sub-q">
+      <div class="sub-title" id="q7-sub-title"><span class="sub-tag">B</span>정기구독 의향<small>1개 선택</small></div>
+      <div class="opts" data-q="q7_sub" data-mode="single" role="group" aria-labelledby="q7-sub-title">
+        <button type="button" class="opt" data-value="매달 4개팩 (약 24,800원)" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">매달 4개팩</span><span class="opt-desc">약 24,800원</span></span></button>
+        <button type="button" class="opt" data-value="격달 4개팩" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">격달 4개팩</span><span class="opt-desc">두 달에 한 번, 4개팩</span></span></button>
+        <button type="button" class="opt" data-value="다 떨어질 때만 단품 구매" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">다 떨어질 때만 단품 구매</span><span class="opt-desc">구독 없이 필요할 때만</span></span></button>
+        <button type="button" class="opt" data-value="안 살 것 같다" aria-pressed="false"><span class="opt-mark" aria-hidden="true"></span><span class="opt-body"><span class="opt-label">안 살 것 같다</span></span></button>
+      </div>
+    </div>
+    <div class="req-hint">구매 방식과 정기구독 의향을 골라 주세요.</div>
+  </section>
+
+  <!-- Q8 -->
+  <section class="q-card" id="q8">
+    <div class="q-head">
+      <div class="q-id"><span class="q-num">08</span><span class="q-en">FINAL NOTE</span></div>
+      <div class="q-badges"><span class="q-check" aria-hidden="true">✓</span><span class="q-type optional">선택</span></div>
+    </div>
+    <h2 class="q-title" id="q8-title">비교하신다면, 어느 브랜드와 가장 가까우세요?</h2>
+    <p class="q-help">떠오르는 브랜드가 있으면 골라 주세요. 아래 코멘트와 호칭은 자유롭게 적어 주시면 됩니다.</p>
+    <div class="chips" data-q="q8_brand" data-mode="multi" role="group" aria-labelledby="q8-title">
+      <button type="button" class="chip" data-value="조 말론" aria-pressed="false">조 말론</button>
+      <button type="button" class="chip" data-value="딥티크" aria-pressed="false">딥티크</button>
+      <button type="button" class="chip" data-value="산타마리아노벨라" aria-pressed="false">산타마리아노벨라</button>
+      <button type="button" class="chip" data-value="이솝" aria-pressed="false">이솝</button>
+      <button type="button" class="chip" data-value="무인양품" aria-pressed="false">무인양품</button>
+      <button type="button" class="chip" data-value="기타" aria-pressed="false">기타</button>
+    </div>
+    <div class="cond hidden" data-show-q="q8_brand" data-show-val="기타">
+      <label class="cond-label" for="t-q8_other">어떤 브랜드인지 적어 주세요</label>
+      <input class="text-input" id="t-q8_other" data-text="q8_other" type="text" maxlength="60" placeholder="예: 르 라보" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="field-label" for="t-q8_note"><span>“이것만 되면 바로 산다!”</span><span class="count">한 줄 코멘트</span></label>
+      <textarea class="text-area" id="t-q8_note" data-text="q8_note" maxlength="160" rows="2" placeholder="예: 향이 너무 강하지 않고 은은하면 바로 살 거예요"></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label" for="t-q8_name"><span>이름 또는 호칭</span><span class="count">선택</span></label>
+      <input class="text-input" id="t-q8_name" data-text="q8_name" type="text" maxlength="20" placeholder="예: 미영, 김 선생님, 카톡 닉네임" autocomplete="off">
+    </div>
+  </section>
+
+  <!-- SUBMIT -->
+  <section class="submit-area" id="submitArea">
+    <p class="submit-status" id="submitStatus" role="status" aria-live="polite"></p>
+    <button class="btn-submit" id="submitBtn" type="button">응답 완료 · 결과 생성하기</button>
+    <p class="fineprint">응답은 외부 서버로 전송되지 않고 이 기기에서만 정리됩니다. 결과 카드를 복사해 카카오톡으로 보내 주시면 리서치에 반영됩니다.</p>
+  </section>
+
+  <!-- RESULT -->
+  <section class="result-card hidden" id="resultCard" tabindex="-1" aria-labelledby="resultTitle">
+    <div class="result-band">
+      <div class="result-kicker">RESULT · READY TO SEND</div>
+      <h2 class="result-title" id="resultTitle">응답이 정리됐어요.</h2>
+      <p class="result-desc">아래 내용을 복사해 카카오톡으로 보내 주세요.</p>
+    </div>
+    <div class="result-body">
+      <pre class="result-pre" id="resultText" aria-label="응답 요약"></pre>
+      <div class="result-actions">
+        <button class="btn-copy" id="copyBtn" type="button">결과 복사하기 (카톡에 붙여넣기)</button>
+        <div class="result-sub">
+          <button class="btn-ghost" id="editBtn" type="button">다시 수정하기</button>
+          <a class="btn-link" href="https://idoscent.com/"><span>IDO SCENT 자사몰 구경하기 →</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-mark">IDO SCENT</div>
+    <p>나를 닮은 공기 — 공간 향 오브제 리서치</p>
+    <p>© IDO SCENT · <a href="https://idoscent.com/">idoscent.com</a></p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'idoscent_survey_v1';
+
+  function defaultAnswers() {
+    return {
+      q1: [], q2: '', q3_model: '', q3_color: '', q4: '', q5: '', q6: '',
+      q7_buy: [], q7_sub: '', q8_brand: [],
+      texts: { q1_why: '', q2_other: '', q5_max: '', q5_why: '', q6_price: '', q8_other: '', q8_note: '', q8_name: '' }
+    };
+  }
+
+  var answers = defaultAnswers();
+  try {
+    var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      var d = defaultAnswers();
+      answers = {
+        q1: Array.isArray(raw.q1) ? raw.q1 : [],
+        q2: typeof raw.q2 === 'string' ? raw.q2 : '',
+        q3_model: typeof raw.q3_model === 'string' ? raw.q3_model : '',
+        q3_color: typeof raw.q3_color === 'string' ? raw.q3_color : '',
+        q4: typeof raw.q4 === 'string' ? raw.q4 : '',
+        q5: typeof raw.q5 === 'string' ? raw.q5 : '',
+        q6: typeof raw.q6 === 'string' ? raw.q6 : '',
+        q7_buy: Array.isArray(raw.q7_buy) ? raw.q7_buy : [],
+        q7_sub: typeof raw.q7_sub === 'string' ? raw.q7_sub : '',
+        q8_brand: Array.isArray(raw.q8_brand) ? raw.q8_brand : [],
+        texts: Object.assign({}, d.texts, (raw.texts && typeof raw.texts === 'object') ? raw.texts : {})
+      };
+    }
+  } catch (e) {}
+
+  function $(sel) { return document.querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  var els = {
+    progressText: $('#progressText'),
+    progressBar: $('#progressBar'),
+    submitBtn: $('#submitBtn'),
+    submitArea: $('#submitArea'),
+    status: $('#submitStatus'),
+    resultCard: $('#resultCard'),
+    resultText: $('#resultText'),
+    copyBtn: $('#copyBtn'),
+    editBtn: $('#editBtn'),
+    toast: $('#toast')
+  };
+
+  var REQUIRED = [
+    { q: 'q1', label: '01 · 평소 향 제품 사용', ok: function () { return answers.q1.length > 0; } },
+    { q: 'q2', label: '02 · 첫인상', ok: function () { return !!answers.q2; } },
+    { q: 'q3', label: '03 · 끌리는 모델·컬러', ok: function () { return !!(answers.q3_model && answers.q3_color); } },
+    { q: 'q4', label: '04 · 캡슐 노출 디자인', ok: function () { return !!answers.q4; } },
+    { q: 'q5', label: '05 · 본체 가격', ok: function () { return !!answers.q5; } },
+    { q: 'q6', label: '06 · 캡슐 가격', ok: function () { return !!answers.q6; } },
+    { q: 'q7', label: '07 · 구매 방식·정기구독', ok: function () { return !!(answers.q7_buy.length > 0 && answers.q7_sub); } }
+  ];
+
+  function answeredMap() {
+    var t = answers.texts || {};
+    return {
+      q1: !!(answers.q1 && answers.q1.length),
+      q2: !!answers.q2,
+      q3: !!(answers.q3_model && answers.q3_color),
+      q4: !!answers.q4,
+      q5: !!answers.q5,
+      q6: !!answers.q6,
+      q7: !!(answers.q7_buy && answers.q7_buy.length && answers.q7_sub),
+      q8: !!(answers.q8_brand && answers.q8_brand.length) || !!(t.q8_note || '').trim() || !!(t.q8_name || '').trim()
+    };
+  }
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(answers)); } catch (e) {}
+  }
+
+  function orderedValues(group, arr) {
+    return $$('button[data-value]', group).map(function (b) { return b.dataset.value; })
+      .filter(function (v) { return arr.indexOf(v) >= 0; });
+  }
+
+  function isSelected(q, value) {
+    var cur = answers[q];
+    return Array.isArray(cur) ? cur.indexOf(value) >= 0 : cur === value;
+  }
+
+  function sync() {
+    $$('[data-q]').forEach(function (group) {
+      var q = group.dataset.q;
+      $$('button[data-value]', group).forEach(function (b) {
+        b.setAttribute('aria-pressed', isSelected(q, b.dataset.value) ? 'true' : 'false');
+      });
+    });
+
+    $$('[data-show-q]').forEach(function (el) {
+      el.classList.toggle('hidden', !isSelected(el.dataset.showQ, el.dataset.showVal));
+    });
+
+    var map = answeredMap();
+    var count = 0;
+    Object.keys(map).forEach(function (k) {
+      if (map[k]) count += 1;
+      var card = document.getElementById(k);
+      if (card) card.classList.toggle('answered', !!map[k]);
+    });
+    els.progressText.innerHTML = '<b>' + count + '</b> / 8';
+    els.progressBar.style.width = (count / 8 * 100) + '%';
+
+    var remaining = REQUIRED.filter(function (r) { return !r.ok(); });
+    $$('.q-card.missing').forEach(function (card) {
+      if (!remaining.some(function (r) { return r.q === card.id; })) card.classList.remove('missing');
+    });
+    if (!remaining.length) els.status.textContent = '';
+  }
+
+  // Text fields
+  $$('[data-text]').forEach(function (el) {
+    var key = el.dataset.text;
+    el.value = answers.texts[key] || '';
+    el.addEventListener('input', function () {
+      answers.texts[key] = el.value;
+      save();
+      sync();
+    });
+  });
+
+  // Option buttons (single / multi)
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-value]');
+    if (!btn) return;
+    var group = btn.closest('[data-q]');
+    if (!group) return;
+    var q = group.dataset.q;
+    var mode = group.dataset.mode;
+    var val = btn.dataset.value;
+    if (mode === 'multi') {
+      var arr = Array.isArray(answers[q]) ? answers[q].slice() : [];
+      var i = arr.indexOf(val);
+      if (i >= 0) arr.splice(i, 1); else arr.push(val);
+      answers[q] = orderedValues(group, arr);
+    } else {
+      answers[q] = (answers[q] === val) ? '' : val;
+    }
+    save();
+    sync();
+  });
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function dateLabel(d) {
+    var days = ['일', '월', '화', '수', '목', '금', '토'];
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' (' + days[d.getDay()] + ')';
+  }
+  function joinList(arr) { return arr && arr.length ? arr.join(', ') : ''; }
+
+  function buildSummary() {
+    var t = answers.texts || {};
+    var lines = [];
+    lines.push('[IDO SCENT 리서치 응답]');
+    lines.push(dateLabel(new Date()));
+    lines.push('');
+
+    lines.push('Q1. 평소 공간 향 사용 방식');
+    if (answers.q1 && answers.q1.length) {
+      var q1 = answers.q1.map(function (v) {
+        return (v === '거의 안 쓴다' && (t.q1_why || '').trim()) ? v + ' (이유: ' + t.q1_why.trim() + ')' : v;
+      });
+      lines.push('- ' + q1.join(', '));
+    } else {
+      lines.push('- 미응답');
+    }
+
+    lines.push('');
+    lines.push('Q2. 3종 모델 첫인상');
+    if (answers.q2) {
+      lines.push('- ' + (answers.q2 === '기타' && (t.q2_other || '').trim() ? '기타: ' + t.q2_other.trim() : answers.q2));
+    } else {
+      lines.push('- 미응답');
+    }
+
+    lines.push('');
+    lines.push('Q3. 가장 끌리는 모델 · 컬러');
+    lines.push('- 모델: ' + (answers.q3_model || '미응답'));
+    lines.push('- 컬러: ' + (answers.q3_color || '미응답'));
+
+    lines.push('');
+    lines.push('Q4. 캡슐 노출 디자인');
+    lines.push('- ' + (answers.q4 || '미응답'));
+
+    lines.push('');
+    lines.push('Q5. 본체 적정 가격');
+    var a5 = answers.q5 || '미응답';
+    if (answers.q5 === '그 이상도 가능' && (t.q5_max || '').trim()) a5 += ' (최대 약 ' + t.q5_max.trim() + ')';
+    if (answers.q5 === '안 살 것 같다' && (t.q5_why || '').trim()) a5 += ' (이유: ' + t.q5_why.trim() + ')';
+    lines.push('- ' + a5);
+
+    lines.push('');
+    lines.push('Q6. 캡슐 1개 가격 평가 (6,900원)');
+    var a6 = answers.q6 || '미응답';
+    if (answers.q6 === '조금 비싸다' && (t.q6_price || '').trim()) a6 += ' (원하는 적정가: 개당 ' + t.q6_price.trim() + ')';
+    lines.push('- ' + a6);
+
+    lines.push('');
+    lines.push('Q7. 구매 방식 · 정기구독 의향');
+    lines.push('- 구매 방식: ' + (joinList(answers.q7_buy) || '미응답'));
+    lines.push('- 정기구독: ' + (answers.q7_sub || '미응답'));
+
+    lines.push('');
+    lines.push('Q8. 비교 브랜드 · 한 줄 코멘트');
+    var brands = (answers.q8_brand || []).map(function (v) {
+      return (v === '기타' && (t.q8_other || '').trim()) ? '기타: ' + t.q8_other.trim() : v;
+    });
+    lines.push('- 비교 브랜드: ' + (brands.join(', ') || '없음'));
+    lines.push('- "이것만 되면 바로 산다!": ' + ((t.q8_note || '').trim() || '없음'));
+    if ((t.q8_name || '').trim()) lines.push('- 이름/호칭: ' + t.q8_name.trim());
+
+    lines.push('');
+    lines.push('— IDO SCENT · 나를 닮은 공기');
+    return lines.join('\n');
+  }
+
+  var COPY_LABEL = '결과 복사하기 (카톡에 붙여넣기)';
+  var copyResetTimer = null;
+  function resetCopyBtn() {
+    els.copyBtn.classList.remove('copied');
+    els.copyBtn.textContent = COPY_LABEL;
+  }
+
+  els.submitBtn.addEventListener('click', function () {
+    var missing = REQUIRED.filter(function (r) { return !r.ok(); });
+    $$('.q-card').forEach(function (c) { c.classList.remove('missing'); });
+    if (missing.length) {
+      missing.forEach(function (m) {
+        var c = document.getElementById(m.q);
+        if (c) c.classList.add('missing');
+      });
+      els.status.textContent = '아직 답하지 않은 문항이 ' + missing.length + '개 있어요 — ' +
+        missing.map(function (m) { return m.label; }).join(', ');
+      var first = document.getElementById(missing[0].q);
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    els.status.textContent = '';
+    els.resultText.textContent = buildSummary();
+    els.resultCard.classList.remove('hidden');
+    els.submitArea.classList.add('hidden');
+    resetCopyBtn();
+    requestAnimationFrame(function () {
+      els.resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { els.resultCard.focus({ preventScroll: true }); } catch (e) {}
+    });
+  });
+
+  els.editBtn.addEventListener('click', function () {
+    els.resultCard.classList.add('hidden');
+    els.submitArea.classList.remove('hidden');
+    var firstCard = document.getElementById('q1');
+    if (firstCard) firstCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.width = '1px';
+    ta.style.height = '1px';
+    ta.style.padding = '0';
+    ta.style.border = '0';
+    ta.style.opacity = '0';
+    ta.style.fontSize = '16px';
+    document.body.appendChild(ta);
+    var isIOS = /ipad|iphone|ipod/i.test(navigator.userAgent || '');
+    var ok = false;
+    try {
+      if (isIOS) {
+        ta.contentEditable = 'true';
+        ta.readOnly = false;
+        var range = document.createRange();
+        range.selectNodeContents(ta);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        ta.setSelectionRange(0, 999999);
+      } else {
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+      }
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () {
+        return legacyCopy(text);
+      });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  var toastTimer = null;
+  function showToast(msg, ms) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, ms || 2400);
+  }
+
+  els.copyBtn.addEventListener('click', function () {
+    var text = els.resultText.textContent;
+    copyText(text).then(function (ok) {
+      if (ok) {
+        els.copyBtn.classList.add('copied');
+        els.copyBtn.textContent = '✓ 복사됐어요 — 카톡에 붙여넣기';
+        showToast('복사됐어요! 카톡방에 그대로 붙여넣기 해 주세요.', 2800);
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(resetCopyBtn, 2800);
+      } else {
+        showToast('자동 복사가 안 됐어요. 결과 내용을 길게 눌러 직접 복사해 주세요.', 3600);
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(els.resultText);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        } catch (e) {}
+      }
+    });
+  });
+
+  sync();
+})();
+</script>
+</body>
+</html>

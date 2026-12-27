@@ -856,6 +856,13 @@
     return Array.isArray(cur) ? cur.indexOf(value) >= 0 : cur === value;
   }
 
+  var validationShown = false;
+
+  function missingMessage(missing) {
+    return '아직 답하지 않은 문항이 ' + missing.length + '개 있어요 — ' +
+      missing.map(function (m) { return m.label; }).join(', ');
+  }
+
   function sync() {
     $$('[data-q]').forEach(function (group) {
       var q = group.dataset.q;
@@ -882,7 +889,12 @@
     $$('.q-card.missing').forEach(function (card) {
       if (!remaining.some(function (r) { return r.q === card.id; })) card.classList.remove('missing');
     });
-    if (!remaining.length) els.status.textContent = '';
+    if (!remaining.length) {
+      els.status.textContent = '';
+      validationShown = false;
+    } else if (validationShown) {
+      els.status.textContent = missingMessage(remaining);
+    }
   }
 
   // Text fields
@@ -1005,13 +1017,14 @@
         var c = document.getElementById(m.q);
         if (c) c.classList.add('missing');
       });
-      els.status.textContent = '아직 답하지 않은 문항이 ' + missing.length + '개 있어요 — ' +
-        missing.map(function (m) { return m.label; }).join(', ');
+      validationShown = true;
+      els.status.textContent = missingMessage(missing);
       var first = document.getElementById(missing[0].q);
       if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
     els.status.textContent = '';
+    validationShown = false;
     els.resultText.textContent = buildSummary();
     els.resultCard.classList.remove('hidden');
     els.submitArea.classList.add('hidden');
